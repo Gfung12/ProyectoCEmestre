@@ -27,31 +27,24 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeSet;
 
-/**
- * Vista del horario semanal estilo calendario (similar al del Tec-Digital).
- *
- * Dibuja una cuadrícula con los días en columnas y las horas en filas, y coloca
- * cada bloque de clase en su posición real según su hora de inicio y de fin.
- * Esta clase solo dibuja: no valida reglas ni recalcula choques.
- */
 public class PanelHorarioSemanal extends JPanel {
 
-    // ---- Rango de horas visible (en minutos desde las 00:00) ----
+    // Rango de horas visible
     private static final int MINUTO_INICIO = 7 * 60;   // 07:00
     private static final int MINUTO_FIN = 21 * 60;     // 21:00
 
-    // ---- Medidas de la cuadrícula (en píxeles) ----
+    // Medidas de la cuadrícula
     private static final double PIXELES_POR_MINUTO = 0.75; // 45 px por hora
     private static final int ANCHO_EJE_HORAS = 60;
     private static final int ALTO_ENCABEZADO = 40;
     private static final int MARGEN = 10;
     private static final int SEPARACION_BLOQUE = 3;
 
-    // Clave interna (como la genera CatalogoHorarioLoader) y texto a mostrar
+    // Clave interna y texto a mostrar
     private static final String[] DIAS_CLAVE = {"LUNES", "MARTES", "MIERCOLES", "JUEVES", "VIERNES"};
     private static final String[] DIAS_TEXTO = {"Lunes", "Martes", "Miércoles", "Jueves", "Viernes"};
 
-    // ---- Colores ----
+    // Colores
     private static final Color COLOR_FONDO = Color.WHITE;
     private static final Color COLOR_TEXTO_ENCABEZADO = new Color(60, 60, 60);
     private static final Color COLOR_LINEA_HORA = new Color(200, 200, 200);
@@ -59,7 +52,7 @@ public class PanelHorarioSemanal extends JPanel {
     private static final Color COLOR_LINEA_DIA = new Color(170, 170, 170);
     private static final Color COLOR_TEXTO_BLOQUE = new Color(35, 35, 35);
 
-    /** Colores pastel bien distintos entre sí; cada curso de la combinación toma uno. */
+    // Colores pastel bien distintos entre sí; cada curso de la combinación toma uno.
     private static final Color[] PALETA_CURSOS = {
             new Color(173, 203, 250), // azul
             new Color(178, 230, 190), // verde
@@ -71,31 +64,31 @@ public class PanelHorarioSemanal extends JPanel {
             new Color(210, 210, 210)  // gris
     };
 
-    // ---- Fuentes ----
+    // Fuentes
     private static final Font FUENTE_DIA = new Font("SansSerif", Font.BOLD, 14);
     private static final Font FUENTE_HORA = new Font("SansSerif", Font.BOLD, 12);
     private static final Font FUENTE_RANGO = new Font("SansSerif", Font.BOLD, 11);
     private static final Font FUENTE_CURSO = new Font("SansSerif", Font.PLAIN, 11);
     private static final Font FUENTE_GRUPO = new Font("SansSerif", Font.BOLD, 11);
 
-    /** Combinación que se está mostrando (null = nada seleccionado). */
+    // Combinación que se está mostrando (null = nada seleccionado).
     private CombinacionEval combinacion;
 
-    /** Bloques dibujados en el último repintado; sirven para saber qué bloque se clickeó. */
+    // Bloques dibujados en el último repintado; sirven para saber qué bloque se clickeó.
     private final List<BloqueDibujado> bloquesDibujados = new ArrayList<>();
 
-    /** Color fijo de cada curso (código -> color), igual en todas las combinaciones. */
+    // Color fijo de cada curso (código -> color), igual en todas las combinaciones.
     private final Map<String, Color> coloresPorCurso = new HashMap<>();
 
-    /** Curso que el usuario seleccionó con un clic (null = ninguno). */
+    // Curso que el usuario seleccionó con un clic (null = ninguno).
     private CursoEval cursoSeleccionado;
 
-    /** Quienes quieren enterarse cuando cambia el curso seleccionado (ej. la barra de detalle). */
+    // Quienes quieren enterarse cuando cambia el curso seleccionado (ej. la barra de detalle).
     private final List<OyenteSeleccionCurso> oyentes = new ArrayList<>();
 
-    /** Contrato para reaccionar a la selección de un curso en el horario. */
+    // Contrato para reaccionar a la selección de un curso en el horario.
     public interface OyenteSeleccionCurso {
-        /** @param curso curso seleccionado, o null si se quitó la selección */
+        // @param curso curso seleccionado, o null si se quitó la selección
         void cursoSeleccionado(CursoEval curso);
     }
 
@@ -120,18 +113,14 @@ public class PanelHorarioSemanal extends JPanel {
         addMouseMotionListener(manejadorMouse);
     }
 
-    // =====================================================================
-    // API pública
-    // =====================================================================
-
-    /** Cambia la combinación mostrada y vuelve a dibujar el panel. */
+    // Cambia la combinación mostrada y vuelve a dibujar el panel.
     public void mostrarCombinacion(CombinacionEval nuevaCombinacion) {
         this.combinacion = nuevaCombinacion;
         seleccionarCurso(null); // la selección anterior no aplica a otra combinación
         repaint();
     }
 
-    /** Marca un curso como seleccionado, lo resalta y avisa a los oyentes. */
+    // Marca un curso como seleccionado, lo resalta y avisa a los oyentes.
     public void seleccionarCurso(CursoEval curso) {
         this.cursoSeleccionado = curso;
         for (OyenteSeleccionCurso oyente : oyentes) {
@@ -140,10 +129,8 @@ public class PanelHorarioSemanal extends JPanel {
         repaint();
     }
 
-    /**
-     * Asigna un color de la paleta a cada curso, en orden alfabético de código.
-     * Así un curso se ve del mismo color sin importar qué combinación se mire.
-     */
+
+    //Asigna un color de la paleta a cada curso, en orden alfabético de código.
     public void definirCursosConocidos(Collection<String> codigos) {
         coloresPorCurso.clear();
         int i = 0;
@@ -164,7 +151,7 @@ public class PanelHorarioSemanal extends JPanel {
         }
     }
 
-    /** Tooltip al pasar el mouse sobre un bloque. */
+    // Tooltip al pasar el mouse sobre un bloque.
     @Override
     public String getToolTipText(MouseEvent e) {
         BloqueDibujado bloque = buscarBloqueEn(e.getX(), e.getY());
@@ -179,7 +166,7 @@ public class PanelHorarioSemanal extends JPanel {
                 + formatearHora(bloque.bloque().getHoraFinMin()) + "</html>";
     }
 
-    /** Devuelve el bloque dibujado que contiene el punto (x, y), o null si no hay ninguno. */
+    // Devuelve el bloque dibujado que contiene el punto (x, y), o null si no hay ninguno.
     private BloqueDibujado buscarBloqueEn(int x, int y) {
         for (BloqueDibujado b : bloquesDibujados) {
             if (b.area().contains(x, y)) {
@@ -189,7 +176,7 @@ public class PanelHorarioSemanal extends JPanel {
         return null;
     }
 
-    /** Deja el horario vacío. */
+    // Deja el horario vacío.
     public void limpiar() {
         mostrarCombinacion(null);
     }
@@ -208,10 +195,6 @@ public class PanelHorarioSemanal extends JPanel {
         // Ancho mínimo razonable; el panel se estira hasta llenar el espacio disponible
         return new Dimension(600, ALTO_ENCABEZADO + altoGrilla + 2 * MARGEN);
     }
-
-    // =====================================================================
-    // Dibujo
-    // =====================================================================
 
     @Override
     protected void paintComponent(Graphics g) {
@@ -355,7 +338,7 @@ public class PanelHorarioSemanal extends JPanel {
         g2.setClip(clipAnterior);
     }
 
-    /** Dibuja una línea de texto si cabe verticalmente y devuelve la siguiente posición y. */
+    // Dibuja una línea de texto si cabe verticalmente y devuelve la siguiente posición y.
     private int dibujarLinea(Graphics2D g2, String texto, Font fuente, int x, int y,
                              int anchoDisponible, Rectangle area) {
         g2.setFont(fuente);
@@ -377,21 +360,17 @@ public class PanelHorarioSemanal extends JPanel {
         g2.drawString(mensaje, x, y);
     }
 
-    // =====================================================================
-    // Cálculos de posición
-    // =====================================================================
-
     private double getAnchoColumna() {
         int anchoUtil = getWidth() - 2 * MARGEN - ANCHO_EJE_HORAS;
         return Math.max(anchoUtil, 0) / (double) DIAS_CLAVE.length;
     }
 
-    /** Coordenada x del borde izquierdo de la columna indicada (0 = Lunes). */
+    // Coordenada x del borde izquierdo de la columna indicada (0 = Lunes).
     private double xDeColumna(int columna) {
         return MARGEN + ANCHO_EJE_HORAS + columna * getAnchoColumna();
     }
 
-    /** Convierte un minuto del día (ej. 450 = 7:30) en la coordenada y de la cuadrícula. */
+    // Convierte un minuto del día (ej. 450 = 7:30) en la coordenada y de la cuadrícula.
     private int yDeMinuto(int minutoDelDia) {
         return MARGEN + ALTO_ENCABEZADO + (int) Math.round((minutoDelDia - MINUTO_INICIO) * PIXELES_POR_MINUTO);
     }
@@ -406,11 +385,6 @@ public class PanelHorarioSemanal extends JPanel {
         return -1;
     }
 
-    // =====================================================================
-    // Utilidades de formato y color
-    // =====================================================================
-
-    /** "MIERCOLES" -> "Miércoles". Si el día no es Lunes-Viernes devuelve el texto tal cual. */
     static String textoDia(String dia) {
         String normalizado = normalizarDia(dia);
         for (int i = 0; i < DIAS_CLAVE.length; i++) {
@@ -421,7 +395,6 @@ public class PanelHorarioSemanal extends JPanel {
         return dia;
     }
 
-    /** 450 -> "7:30" (sin cero a la izquierda, como en el Tec-Digital). */
     static String formatearHora(int minutos) {
         return (minutos / 60) + ":" + String.format("%02d", minutos % 60);
     }
@@ -450,10 +423,5 @@ public class PanelHorarioSemanal extends JPanel {
                 .replace('Ú', 'U');
     }
 
-    // =====================================================================
-    // Tipo auxiliar
-    // =====================================================================
-
-    /** Un bloque ya dibujado: su rectángulo en pantalla y a qué curso pertenece. */
     public record BloqueDibujado(Rectangle area, CursoEval curso, BloqueHorario bloque) { }
 }

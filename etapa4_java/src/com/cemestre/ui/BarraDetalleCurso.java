@@ -14,13 +14,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Barra gris debajo del horario que muestra el detalle del curso seleccionado
- * (equivalente a "Seleccione un curso para ver el grupo" del Tec-Digital).
- *
- * Se registra como oyente de {@link PanelHorarioSemanal}: el panel le avisa
- * cuando el usuario hace clic en un bloque, sin conocer cómo se muestra el detalle.
- */
 public class BarraDetalleCurso extends JLabel implements PanelHorarioSemanal.OyenteSeleccionCurso {
 
     private static final String MENSAJE_INICIAL = "Seleccione un curso para ver el grupo";
@@ -50,10 +43,6 @@ public class BarraDetalleCurso extends JLabel implements PanelHorarioSemanal.Oye
         setBackground(COLOR_CON_SELECCION);
     }
 
-    /**
-     * Agrupa los días que comparten el mismo rango de horas.
-     * Ej.: "Martes y Jueves 13:00 - 14:50" o "Lunes 7:30 - 9:20, Miércoles 9:30 - 11:20".
-     */
     private String describirHorario(CursoEval curso) {
         List<BloqueHorario> bloques = new ArrayList<>(curso.getBloques());
         if (bloques.isEmpty()) {
@@ -61,7 +50,6 @@ public class BarraDetalleCurso extends JLabel implements PanelHorarioSemanal.Oye
         }
         bloques.sort(Comparator.comparingInt(BloqueHorario::getHoraInicioMin));
 
-        // rango ("13:00 - 14:50") -> días que lo tienen, en orden de aparición
         Map<String, List<String>> diasPorRango = new LinkedHashMap<>();
         for (BloqueHorario b : bloques) {
             String rango = PanelHorarioSemanal.formatearHora(b.getHoraInicioMin())
@@ -77,7 +65,6 @@ public class BarraDetalleCurso extends JLabel implements PanelHorarioSemanal.Oye
         return String.join(", ", partes);
     }
 
-    /** ["Lunes"] -> "Lunes"; ["Lunes","Miércoles","Viernes"] -> "Lunes, Miércoles y Viernes". */
     private static String unirDias(List<String> dias) {
         if (dias.size() == 1) {
             return dias.get(0);

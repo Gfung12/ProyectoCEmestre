@@ -15,12 +15,6 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 
-/**
- * Franja encima del horario que dice claramente si la combinación elegida es
- * válida o fue rechazada y, en ese caso, la razón exacta que emitió Prolog.
- *
- * Solo muestra lo que viene en resultado_politicas.json: no vuelve a validar reglas.
- */
 public class BannerEstadoCombinacion extends JPanel {
 
     private enum Estado {
@@ -55,7 +49,7 @@ public class BannerEstadoCombinacion extends JPanel {
         mostrar(null);
     }
 
-    /** Actualiza la franja según la combinación seleccionada (null = ninguna). */
+    // Actualiza la franja según la combinación seleccionada (null = ninguna).
     public void mostrar(CombinacionEval combinacion) {
         if (combinacion == null) {
             aplicarEstilo(Estado.SIN_SELECCION);
@@ -97,10 +91,7 @@ public class BannerEstadoCombinacion extends JPanel {
         lblTitulo.setToolTipText(lblTitulo.getText());
     }
 
-    /**
-     * Ícono circular dibujado a mano (check, X o guion). Se dibuja con Graphics2D
-     * en vez de usar los caracteres ✔/✘ porque no todas las fuentes de Windows los tienen.
-     */
+
     private static final class IconoEstado implements Icon {
         static final int TAMANO = 20;
         private final Estado estado;

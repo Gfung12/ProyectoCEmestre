@@ -10,14 +10,16 @@
   <img src="https://img.shields.io/badge/Etapa%201-Imperativo-1f6feb?style=for-the-badge" alt="Etapa 1" />
   <img src="https://img.shields.io/badge/Etapa%202-Funcional-8957e5?style=for-the-badge" alt="Etapa 2" />
   <img src="https://img.shields.io/badge/Etapa%203-L%C3%B3gico-d9730d?style=for-the-badge" alt="Etapa 3" />
-  <img src="https://img.shields.io/badge/Lenguajes-C99%20%7C%20Typed%20Racket%20%7C%20SWI--Prolog-blueviolet?style=for-the-badge" alt="Lenguajes" />
-  <img src="https://img.shields.io/badge/Estado-Etapas%201%2C%202%20%26%203%20Completas-success?style=for-the-badge" alt="Estado" />
+  <img src="https://img.shields.io/badge/Etapa%204-Orientado%20a%20Objetos-cf222e?style=for-the-badge" alt="Etapa 4" />
+  <img src="https://img.shields.io/badge/Lenguajes-C99%20%7C%20Typed%20Racket%20%7C%20SWI--Prolog%20%7C%20Java-blueviolet?style=for-the-badge" alt="Lenguajes" />
+  <img src="https://img.shields.io/badge/Estado-Etapas%201%20a%204%20Completas-success?style=for-the-badge" alt="Estado" />
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/C-C99-00599C?style=flat-square&logo=c&logoColor=white" alt="C99" />
   <img src="https://img.shields.io/badge/Racket-Typed-9F1D20?style=flat-square" alt="Typed Racket" />
   <img src="https://img.shields.io/badge/Prolog-SWI--Prolog-E61B23?style=flat-square" alt="SWI-Prolog" />
+  <img src="https://img.shields.io/badge/Java-17%2B%20(Swing)-007396?style=flat-square&logo=openjdk&logoColor=white" alt="Java 17+" />
   <img src="https://img.shields.io/badge/Build-Makefile-6D8086?style=flat-square" alt="Makefile" />
   <img src="https://img.shields.io/badge/Datos-JSON-000000?style=flat-square&logo=json&logoColor=white" alt="JSON" />
   <img src="https://img.shields.io/badge/Cat%C3%A1logo-111%20asignaturas-orange?style=flat-square" alt="111 asignaturas" />
@@ -34,10 +36,10 @@
 | 3 | [Estructura de Directorios](#3-estructura-de-directorios) | Árbol del proyecto por zonas |
 | 4 | [Constantes y Modelado de Datos en C](#4-constantes-y-modelado-de-datos-en-c) | `config.h` y structs |
 | 5 | [Descripción Modular de la Etapa 1](#5-descripción-modular-de-la-etapa-1-etapa1_c) | Módulos en C |
-| 6 | [Actualizaciones de Datos para la Etapa 2](#6-actualizaciones-de-datos-para-la-etapa-2) | Plan a 8 semestres (111 asignaturas), preferencias y cambios de la Etapa 3 (área, créditos y archivos modificados) |
+| 6 | [Actualizaciones de Datos para la Etapa 2](#6-actualizaciones-de-datos) | Plan a 8 semestres (111 asignaturas), preferencias y cambios de la Etapa 3 (área, créditos y archivos modificados) |
 | 7 | [Arquitectura Funcional en Racket](#-7-arquitectura-funcional-en-racket-etapa2_racket) | Tipos, polimorfismo, ingesta, generación y exportación |
 | 8 | [Guía de Integración para Desarrolladores](#8-guía-de-integración-para-desarrolladores-etapa-2) | Cómo consumir los módulos base |
-| 9 | [Compilación y Ejecución](#9-compilación-y-ejecución) | C, Racket y Prolog, y flujo completo en Windows y Linux |
+| 9 | [Compilación y Ejecución](#9-compilación-y-ejecución) | C, Racket, Prolog y Java (`java -jar`), y flujo completo de las cuatro etapas en Windows y Linux |
 | 10 | [Batería de Comandos de Inspección y Pruebas](#10-batería-de-comandos-de-inspección-y-pruebas) | PowerShell y `jq` |
 | 11 | [Manejo Defensivo y Casos Límite](#11-manejo-defensivo-y-casos-límite) | Robustez del sistema |
 | 12 | [Decisiones de Diseño de la Etapa 2](#12-decisiones-de-diseño-de-la-etapa-2) | Justificaciones, caso límite real y formato de salida |
@@ -45,26 +47,30 @@
 | 14 | [Arquitectura Lógica en Prolog](#-14-arquitectura-lógica-en-prolog-etapa3_prolog) | Módulos, política, modelo, ingesta, reglas, evaluador, exportador y archivo de salida |
 | 15 | [Decisiones de Diseño de la Etapa 3](#-15-decisiones-de-diseño-de-la-etapa-3) | Modelado, área, pares incompatibles, orden de reglas, corte y negación por falla, caso límite y formato de salida |
 | 16 | [Predicados Principales y Modos de Consulta](#-16-predicados-principales-y-modos-de-consulta) | Mapa de predicados, ejemplos en más de un modo y cambios de política |
+| 17 | [Arquitectura Orientada a Objetos en Java](#-17-arquitectura-orientada-a-objetos-en-java-etapa4_java) | Paquetes, modelo de dominio (jerarquía y polimorfismo), carga y unificación, servicios e interfaz gráfica |
+| 18 | [Patrones de Diseño de la Etapa 4](#-18-patrones-de-diseño-de-la-etapa-4) | Strategy, Factory, Observer y Composite con sus diagramas UML |
+| 19 | [Decisiones de Diseño de la Etapa 4](#-19-decisiones-de-diseño-de-la-etapa-4) | Criterios de orden, cumplimiento de requerimientos, decisiones, pruebas y limitaciones |
 
 ---
 
 ## 1. Visión General del Proyecto
 
-**CEmestre** es un sistema modular de planificación académica desarrollado para el **Instituto Tecnológico de Costa Rica (TEC)**. Su propósito es procesar la malla curricular de **Ingeniería en Computadores** e **Ingeniería en Biotecnología**, verificar el expediente del estudiante, determinar la elegibilidad de asignaturas mediante grafos de requisitos y correquisitos, identificar colisiones horarias y generar combinaciones válidas de matrícula libres de choques. En la Etapa 3, cada combinación generada se evalúa además contra las reglas de política académica (balance entre carreras, límite por área e incompatibilidades), indicando si la cumple y, si no, cuál es la primera regla que viola.
+**CEmestre** es un sistema modular de planificación académica desarrollado para el **Instituto Tecnológico de Costa Rica (TEC)**. Su propósito es procesar la malla curricular de **Ingeniería en Computadores** e **Ingeniería en Biotecnología**, verificar el expediente del estudiante, determinar la elegibilidad de asignaturas mediante grafos de requisitos y correquisitos, identificar colisiones horarias y generar combinaciones válidas de matrícula libres de choques. En la Etapa 3, cada combinación generada se evalúa además contra las reglas de política académica (balance entre carreras, límite por área e incompatibilidades), indicando si la cumple y, si no, cuál es la primera regla que viola. En la Etapa 4, una aplicación de escritorio en Java integra esos resultados con el catálogo de C y los presenta en una interfaz gráfica que permite explorar las combinaciones válidas y rechazadas, ordenarlas por distintos criterios y ver cada una como un horario semanal.
 
-El sistema integra tres paradigmas de programación:
+El sistema integra cuatro paradigmas de programación:
 
 | | Etapa | Paradigma | Lenguaje | Responsabilidad |
 |:-:|---|---|---|---|
 | 🟦 | **Etapa 1** | Imperativo | **C99** | Ingesta, saneamiento, validación semántica, cálculo de elegibilidad académica y detección de traslapes en bloques de tiempo. |
 | 🟪 | **Etapa 2** | Funcional | **Typed Racket** | Modelado inmutable con tipos estáticos explícitos, funciones de orden superior con polimorfismo paramétrico, evaluación perezosa mediante *streams*, generación combinatoria sin mutación de estado, filtrado por rango de créditos y exportación de las combinaciones a `data/horarios_finales.json` para la Etapa 3 (Prolog). |
 | 🟧 | **Etapa 3** | Lógico | **SWI-Prolog** | Carga de las combinaciones de Racket como hechos, evaluación contra tres reglas de política académica parametrizadas por hechos (balance entre carreras, límite por área e incompatibilidad simétrica de cursos), razón de rechazo (primera regla violada) mediante corte y negación por falla, y exportación del veredicto a `data/resultado_politicas.json` para la Etapa 4 (Java). |
+| 🟥 | **Etapa 4** | Orientado a Objetos | **Java 17+ (Swing)** | Carga y unificación de `resultado_politicas.json` con el catálogo de C en un modelo de objetos encapsulado (jerarquía `ElementoHorario` y polimorfismo), filtrado y búsqueda, cuatro criterios de orden intercambiables (patrones **Strategy** y **Factory**) e interfaz gráfica con la lista de combinaciones, su veredicto y razón, y el horario semanal de la combinación elegida. Se distribuye como `CEmestre.jar`, ejecutable con `java -jar`. |
 
 ---
 
 ## 2. Arquitectura y Flujo del Pipeline
 
-El motor en C opera como una tubería de **extracción, transformación y validación (ETL)** que produce `data/output_schedule.json`. Este archivo es consumido, junto con `data/preferencias.json`, por los módulos funcionales en Racket, que generan las combinaciones sin choques, las filtran por rango de créditos y exportan `data/horarios_finales.json`, el contrato de entrada de la Etapa 3 (Prolog). Esta etapa carga esas combinaciones como hechos, las evalúa contra la política académica y exporta `data/resultado_politicas.json`, el contrato de entrada de la Etapa 4 (Java).
+El motor en C opera como una tubería de **extracción, transformación y validación (ETL)** que produce `data/output_schedule.json`. Este archivo es consumido, junto con `data/preferencias.json`, por los módulos funcionales en Racket, que generan las combinaciones sin choques, las filtran por rango de créditos y exportan `data/horarios_finales.json`, el contrato de entrada de la Etapa 3 (Prolog). Esta etapa carga esas combinaciones como hechos, las evalúa contra la política académica y exporta `data/resultado_politicas.json`, el contrato de entrada de la Etapa 4 (Java). Java une ese veredicto con `output_schedule.json` (nombres, créditos y bloques horarios de cada grupo) y lo presenta al usuario; **no** genera combinaciones, **no** valida reglas y **no** recalcula choques.
 
 ```mermaid
 flowchart TD
@@ -86,8 +92,8 @@ flowchart TD
     OUT[("output_schedule.json")]
     OUT2[("horarios_finales.json")]
     OUT3[("resultado_politicas.json")]
-    NEXT(["🟥 ETAPA 4 · Java"])
     PREF["preferencias.json"]
+    USER(["👤 Estudiante"])
 
     subgraph R["🟪 ETAPA 2 · Typed Racket (etapa2_racket)"]
         D1["json_reader.rkt<br/>parser.rkt"]
@@ -106,6 +112,13 @@ flowchart TD
         E6["exporter.pl<br/>Diccionarios → JSON"]
     end
 
+    subgraph J["🟥 ETAPA 4 · Java (etapa4_java)"]
+        F1["io<br/>Loaders + LocalizadorArchivos"]
+        F2["model<br/>CombinacionEval · CursoEval · BloqueHorario"]
+        F3["service<br/>Filtros · Búsqueda · Strategy + Factory"]
+        F4["ui<br/>VentanaPrincipalUI (Swing)"]
+    end
+
     A1 --> B1
     A2 --> B1
     B1 --> B2 --> B3
@@ -119,7 +132,9 @@ flowchart TD
     E2 --> E4
     E1 --> E5
     E4 --> E5
-    E5 --> E6 --> OUT3 --> NEXT
+    E5 --> E6 --> OUT3 --> F1
+    OUT -- "nombres, créditos y bloques" --> F1
+    F1 --> F2 --> F3 --> F4 --> USER
 
     classDef input fill:#fff3cd,stroke:#e0a800,color:#533f03;
     classDef cstage fill:#ddf4ff,stroke:#1f6feb,color:#0a3069;
@@ -127,11 +142,13 @@ flowchart TD
     classDef error fill:#ffebe9,stroke:#cf222e,color:#82071e;
     classDef output fill:#dafbe1,stroke:#1a7f37,color:#0f4620;
     classDef pstage fill:#ffeedb,stroke:#d9730d,color:#5c2e00;
+    classDef jstage fill:#ffe4e6,stroke:#cf222e,color:#6e0b14;
 
-    class A1,A2,PREF,NEXT input;
+    class A1,A2,PREF,USER input;
     class B1,B2,B3,B4,B5,B6 cstage;
     class D1,D2,D3,D4,D5 rstage;
     class E1,E2,E3,E4,E5,E6 pstage;
+    class F1,F2,F3,F4 jstage;
     class ERR error;
     class OUT,OUT2,OUT3 output;
 ```
@@ -198,7 +215,19 @@ flowchart TD
                 [ data/resultado_politicas.json ]
                               │
                               ▼  (Entrada Etapa 4)
-                           [ Java ]
+   [ ResultadoPoliticasLoader ] ◄── [ CatalogoHorarioLoader ] ◄── [ data/output_schedule.json ]
+                              │   (une cada código#grupo con nombre, créditos y bloques)
+                              ▼
+         [ Modelo: List<CombinacionEval> → CursoEval → BloqueHorario ]
+                              │
+                              ▼
+   [ FiltroService / BusquedaService ] → [ OrdenamientoService (Strategy + Factory) ]
+                              │
+                              ▼
+      [ VentanaPrincipalUI: tabla + BannerEstado + PanelHorarioSemanal + BarraDetalle ]
+                              │
+                              ▼
+                        [ Estudiante ]
 ```
 
 </details>
@@ -234,6 +263,16 @@ flowchart TD
 | **5** | `exporter.pl` | **Serialización.** Convierte cada resultado a un diccionario y escribe `data/resultado_politicas.json`. |
 | **6** | `main.pl` | **Orquestación.** Carga los módulos en orden y ejecuta cargar, evaluar y exportar. |
 
+### Fases de Ejecución de la Etapa 4
+
+| Fase | Paquete / clase | Descripción |
+|:-:|---|---|
+| **1** | `io.LocalizadorArchivos` | **Ubicación de entradas.** Busca `data/resultado_politicas.json` y `data/output_schedule.json` desde la carpeta de trabajo y desde la ubicación del `.jar`, o usa las rutas recibidas por argumento. |
+| **2** | `io.CatalogoHorarioLoader` | **Índice del catálogo.** Lee el JSON de C y construye un mapa `CÓDIGO#grupo` → nombre, créditos, carrera, área y bloques (días numéricos y horas militares convertidos a texto y minutos). |
+| **3** | `io.ResultadoPoliticasLoader` | **Unificación.** Lee el veredicto de Prolog y crea cada `CombinacionEval` con sus `CursoEval` completos usando el índice anterior. |
+| **4** | `service.*` | **Exploración.** Filtra por estado y por código de curso, y ordena con el criterio elegido (Strategy creada por la Factory). |
+| **5** | `ui.*` | **Presentación.** Tabla de combinaciones, franja de estado con la razón de Prolog, calendario semanal y detalle del curso seleccionado. |
+
 ---
 
 ## 3. Estructura de Directorios
@@ -247,7 +286,7 @@ ProyectoCEmestre/
 │   ├── preferencias.json                 # Cursos de interés, grupos y rango de créditos
 │   ├── output_schedule.json              # Salida validada generada por C
 │   ├── horarios_finales.json             # Salida de Racket: combinaciones sin choques (contrato con Prolog)
-│   └── resultado_politicas.json          # Salida de Prolog: veredicto y razón por combinación (contrato con Java)
+│   └── resultado_politicas.json          # Salida de Prolog: veredicto y razón por combinación (entrada de Java)
 │
 ├── 📁 etapa1_c/                          # ── 🟦 Motor imperativo en C99 ──
 │   ├── Makefile                          # Script de compilación automatizada
@@ -278,15 +317,49 @@ ProyectoCEmestre/
 │   ├── exporter.rkt                      # Stream, filtro de créditos y exportación JSON
 │   └── test.rkt                          # Prueba integral: ingesta, generación, filtrado y exportación
 │
-└── 📁 etapa3_prolog/                     # ── 🟧 Evaluador de políticas en Prolog (Etapa 3) ──
-    ├── main.pl                           # Orquestador: carga módulos y ejecuta el flujo completo
-    ├── politica.pl                       # Hechos de política (porcentajes, límite por área, incompatibles)
-    ├── modelo.pl                         # Términos compuestos, constructores, selectores y auxiliares
-    ├── loader.pl                         # Lectura del JSON de Racket y registro de hechos de entrada
-    ├── reglas.pl                         # Las tres reglas de política (predicados rompe_*)
-    ├── evaluador.pl                      # Motor de decisión: negación por falla, corte y backtracking
-    └── exporter.pl                       # Serialización del veredicto a JSON
+├── 📁 etapa3_prolog/                     # ── 🟧 Evaluador de políticas en Prolog (Etapa 3) ──
+│   ├── main.pl                           # Orquestador: carga módulos y ejecuta el flujo completo
+│   ├── politica.pl                       # Hechos de política (porcentajes, límite por área, incompatibles)
+│   ├── modelo.pl                         # Términos compuestos, constructores, selectores y auxiliares
+│   ├── loader.pl                         # Lectura del JSON de Racket y registro de hechos de entrada
+│   ├── reglas.pl                         # Las tres reglas de política (predicados rompe_*)
+│   ├── evaluador.pl                      # Motor de decisión: negación por falla, corte y backtracking
+│   └── exporter.pl                       # Serialización del veredicto a JSON
+│
+└── 📁 etapa4_java/                       # ── 🟥 Aplicación orientada a objetos en Java (Etapa 4) ──
+    ├── build.bat                         # Compila, empaqueta dist/CEmestre.jar y (con "test") corre pruebas · Windows
+    ├── build.sh                          # Lo mismo para Git Bash, Linux y macOS
+    ├── MANIFEST.MF                       # Main-Class del .jar (com.cemestre.ui.AppMain)
+    ├── 📁 lib/
+    │   └── json-20260814.jar             # Biblioteca org.json (se empaqueta dentro del .jar)
+    └── 📁 src/com/cemestre/
+        ├── 📁 io/                        # Carga y adaptación de datos
+        │   ├── LocalizadorArchivos.java  # Busca data/ sin rutas absolutas
+        │   ├── CatalogoHorarioLoader.java# Índice CÓDIGO#grupo desde output_schedule.json
+        │   ├── ResultadoPoliticasLoader.java # Veredicto de Prolog + catálogo → List<CombinacionEval>
+        │   └── TestIngestaMain.java      # Prueba manual de la ingesta por consola
+        ├── 📁 model/                     # Dominio encapsulado
+        │   ├── ElementoHorario.java      # Clase abstracta (raíz de la jerarquía)
+        │   ├── CursoEval.java            # Curso + grupo + créditos + bloques
+        │   ├── BloqueHorario.java        # Día + hora de inicio y fin (en minutos)
+        │   └── CombinacionEval.java      # Id, veredicto, razón y cursos
+        ├── 📁 service/                   # Lógica de exploración
+        │   ├── FiltroService.java · BusquedaService.java · OrdenamientoService.java
+        │   ├── 📁 filter/                # FiltroCombinacion + Estado, CódigoCurso, MínimoCréditos, And, Or
+        │   ├── 📁 strategy/              # CriterioOrdenamiento + 4 criterios + TipoCriterio
+        │   └── 📁 factory/               # CriterioOrdenamientoFactory
+        ├── 📁 ui/                        # Interfaz gráfica (Swing)
+        │   ├── AppMain.java              # Punto de entrada (acepta rutas por argumento)
+        │   ├── VentanaPrincipalUI.java   # Ventana: controles, tabla y vista de la combinación
+        │   ├── BannerEstadoCombinacion.java # Franja "Horario válido / rechazado: razón"
+        │   ├── PanelHorarioSemanal.java  # Calendario semanal dibujado con Graphics2D
+        │   └── BarraDetalleCurso.java    # Detalle del curso seleccionado (observador del calendario)
+        └── 📁 test/
+            └── PruebasUnitariasEtapa4.java # 33 verificaciones sin dependencias externas
 ```
+
+> [!NOTE]
+> Lo que se genera al compilar o ejecutar **no** se versiona (`.gitignore`): `etapa4_java/build/`, `etapa4_java/dist/` (el `.jar`), `out/` y `.idea/` de IntelliJ, `cemestre_c.exe` y los JSON intermedios de `data/` (`output_schedule.json`, `horarios_finales.json`, `resultado_politicas.json`). Se regeneran ejecutando las etapas (sección [9.6](#96-flujo-completo-de-las-cuatro-etapas)).
 
 ### Resumen por zona
 
@@ -297,6 +370,8 @@ ProyectoCEmestre/
 | 🟦 | `etapa1_c/src/` | Lógica imperativa | `main.c`, `parser.c`, `validator.c`, `prereq_checker.c`, `schedule_checker.c`, `exporter.c` |
 | 🟪 | `etapa2_racket/` | Lógica funcional tipada | `types.rkt`, `filters.rkt`, `json_reader.rkt`, `parser.rkt`, `generator.rkt`, `exporter.rkt`, `test.rkt` |
 | 🟧 | `etapa3_prolog/` | Lógica declarativa (hechos, reglas, corte y negación por falla) | `main.pl`, `politica.pl`, `modelo.pl`, `loader.pl`, `reglas.pl`, `evaluador.pl`, `exporter.pl` |
+| 🟥 | `etapa4_java/src/com/cemestre/` | Lógica orientada a objetos (clases, herencia, polimorfismo y patrones) e interfaz gráfica | `model/`, `io/`, `service/` (`strategy/`, `factory/`, `filter/`), `ui/`, `test/` |
+| 🟥 | `etapa4_java/` | Compilación y empaquetado | `build.bat`, `build.sh`, `MANIFEST.MF`, `lib/json-20260814.jar` |
 
 ---
 
@@ -907,7 +982,7 @@ swipl -g main -t halt -s main.pl
 
 `-s main.pl` carga el script, `-g main` ejecuta `main/0` al terminar la carga y `-t halt` cierra SWI-Prolog al terminar. Se puede agregar `-q` para suprimir los mensajes informativos del arranque. El paso a paso completo (instalación, orden de las etapas y verificación) está en la [sección 9.4](#94-flujo-de-ejecución-completo-etapas-1-a-3-en-windows-y-linux).
 
-**Ejecución interactiva** (útil para probar consultas y para la defensa):
+**Ejecución interactiva** (útil para probar consultas):
 
 ```bash
 cd etapa3_prolog
@@ -932,7 +1007,7 @@ swipl main.pl
 ```
 
 > [!IMPORTANT]
-> Si `data/resultado_politicas.json` ya existe, se sobrescribe. Los parámetros de política se pueden cambiar editando `politica.pl` y recargando con `cargar_politica('politica.pl')` (ver [16.4](#164-modificar-la-política-durante-la-defensa)).
+> Si `data/resultado_politicas.json` ya existe, se sobrescribe. Los parámetros de política se pueden cambiar editando `politica.pl` y recargando con `cargar_politica('politica.pl')` (ver [16.4](#164-modificar-la-política-sin-reiniciar)).
 
 ### 9.4 Flujo de ejecución completo (Etapas 1 a 3) en Windows y Linux
 
@@ -1109,6 +1184,96 @@ El número de objetos debe coincidir con el de `horarios_finales.json` (sección
 | Tildes ilegibles en consola o en el JSON | La terminal o el sistema no usan UTF-8. | Verificar `echo $LANG` (Linux) y guardar todos los `.pl` en UTF-8. |
 | `racket: command not found` o error al cargar `typed/racket` | Racket no está en el `PATH` o se instaló «Minimal Racket». | Instalar la distribución completa (9.4.1) y verificar con `racket --version`. |
 | El curso no aparece o la Etapa 1 aborta con `El curso no tiene un área asignada.` | Falta el campo `area` en algún curso de `plan_estudios.json`. | Agregar el `area` a ese curso y volver a ejecutar la Etapa 1. |
+
+### 9.5 🟥 Etapa 4 · Java
+
+**Requisitos:** un **JDK 17 o superior** (se desarrolló con Eclipse Temurin **JDK 21.0.13**). El código usa `record`, `switch` con flechas y `instanceof` con patrón, así que **no** compila ni corre con Java 8. Comprobar con:
+
+```powershell
+javac -version
+java -version
+```
+
+Ambos deben indicar 17 o más. En Windows, si se instaló el JDK con la terminal abierta, hay que cerrarla y volver a abrirla para que tome el `PATH` nuevo.
+
+**Compilar y empaquetar.** El script se puede lanzar desde cualquier carpeta (se ubica solo en `etapa4_java/`). Compila `src/` con `javac --release 17`, mete las clases de `org.json` dentro del `.jar` (*fat jar*), usa `MANIFEST.MF` como manifiesto y deja el resultado en `etapa4_java/dist/CEmestre.jar`:
+
+| Sistema | Solo compilar | Compilar y correr las 33 pruebas unitarias |
+|---|---|---|
+| Windows (PowerShell / CMD) | `.\etapa4_java\build.bat` | `.\etapa4_java\build.bat test` |
+| Git Bash, Linux, macOS | `./etapa4_java/build.sh` | `./etapa4_java/build.sh test` |
+
+Si `JAVA_HOME` está definido, los scripts usan ese JDK; si no, el `javac` del `PATH`.
+
+**Salida esperada:**
+
+```text
+[1/4] Limpiando compilacion anterior...
+[2/4] Compilando fuentes...
+[3/4] Incluyendo la libreria org.json dentro del jar...
+[4/4] Empaquetando dist\CEmestre.jar...
+
+Listo: ...\etapa4_java\dist\CEmestre.jar
+```
+
+Con `test`, al final aparece `Resumen pruebas -> Pasadas: 33 | Fallidas: 0`.
+
+**Ejecutar** (desde la raíz del proyecto):
+
+```powershell
+java -jar etapa4_java\dist\CEmestre.jar
+```
+
+| Forma | Qué carga |
+|---|---|
+| `java -jar etapa4_java/dist/CEmestre.jar` | Busca `data/resultado_politicas.json` y `data/output_schedule.json` automáticamente (sección [17.3](#173-carga-y-unificación-de-datos--io)). |
+| `java -jar etapa4_java/dist/CEmestre.jar <politicas.json>` | Ese archivo de Prolog y el catálogo de `data/`. |
+| `java -jar etapa4_java/dist/CEmestre.jar <politicas.json> <catalogo.json>` | Los dos archivos indicados. |
+| Botones **Cargar…** y **Recargar** de la ventana | Elegir otros archivos o releer los actuales sin cerrar la aplicación. |
+
+> [!TIP]
+> En IntelliJ IDEA se puede ejecutar `com.cemestre.ui.AppMain` con el botón ▶. Para eso hay que configurar el **SDK del proyecto** en JDK 17+ (*File → Project Structure → Project*), marcar `etapa4_java/src` como **Sources Root** y agregar `etapa4_java/lib/json-20260814.jar` como dependencia (*Modules → Dependencies*). El *Working directory* de la configuración de ejecución debe ser la raíz del proyecto. La entrega se ejecuta igual con `java -jar`.
+
+**Prueba de ingesta por consola** (sin interfaz):
+
+```powershell
+java -cp etapa4_java\dist\CEmestre.jar com.cemestre.io.TestIngestaMain
+```
+
+Imprime los grupos indexados desde C, las combinaciones cargadas desde Prolog y el detalle de cada una.
+
+### 9.6 Flujo completo de las cuatro etapas
+
+Las etapas son programas independientes y se ejecutan **en orden**, cada una desde su carpeta (las tres primeras usan rutas `../data/`). Comandos para Windows (PowerShell) desde la raíz del proyecto; en Linux cambian solo `.\cemestre_c.exe` por `./cemestre_c` y `build.bat` por `build.sh`.
+
+| Paso | Etapa | Comando | Salida esperada |
+|:-:|---|---|---|
+| 1 | 🟦 C | `cd etapa1_c` → `gcc -Wall -Wextra -std=c99 -Iinclude src/*.c -o cemestre_c` → `.\cemestre_c.exe` | `Proceso completado con éxito. Resultados guardados en ../data/output_schedule.json` |
+| 2 | 🟪 Racket | `cd ..\etapa2_racket` → `racket test.rkt` | `Prueba completada con exito!` |
+| 3 | 🟧 Prolog | `cd ..\etapa3_prolog` → `swipl -g main -t halt -s main.pl` | `EXITO: Archivo generado en: ../data/resultado_politicas.json` |
+| 4 | 🟥 Java | `cd ..` → `.\etapa4_java\build.bat test` | `Listo: ...\CEmestre.jar` y `Pasadas: 33 \| Fallidas: 0` |
+| 5 | 🟥 Java | `java -jar etapa4_java\dist\CEmestre.jar` | Se abre la ventana con los datos de `data/` cargados |
+
+Con los datos del repositorio, la Etapa 3 produce **17 combinaciones: 14 válidas y 3 rechazadas** con `Cursos incompatibles: CE1107 y CE1105`, y la Etapa 4 indexa **118 grupos** del catálogo.
+
+**Qué volver a ejecutar cuando cambia algo:**
+
+| Cambio | Volver a ejecutar | En la interfaz |
+|---|---|---|
+| `plan_estudios.json` o `historial_estudiante.json` | Etapas 1, 2 y 3 | **Recargar** |
+| `preferencias.json` | Etapas 2 y 3 | **Recargar** |
+| `politica.pl` | Etapa 3 | **Recargar** |
+| Código Java | `build.bat` (o `build.sh`) | Volver a abrir el `.jar` |
+
+**Problemas frecuentes de la Etapa 4:**
+
+| Síntoma | Causa probable | Solución |
+|---|---|---|
+| `javac` o `java` no se reconocen | El JDK no está en el `PATH` o la terminal se abrió antes de instalarlo. | Instalar un JDK 17+, cerrar y volver a abrir la terminal. |
+| `UnsupportedClassVersionError` al ejecutar el `.jar` | Se está usando un Java anterior al 17 (por ejemplo, Java 8). | Revisar `java -version`; poner el JDK 17+ primero en el `PATH` o usar la ruta completa a su `java`. |
+| La ventana abre vacía y la barra inferior dice `No se encontró data/...` | No se ejecutaron las Etapas 1 a 3 o el programa se lanzó fuera del proyecto. | Ejecutar las etapas o pasar las rutas por argumento o con los botones **Cargar…**. |
+| Cursos con nombre igual al código, 0 créditos y sin bloques | `resultado_politicas.json` y `output_schedule.json` vienen de ejecuciones distintas. | Volver a ejecutar las etapas en orden (sección [19.5](#195-limitaciones-conocidas)). |
+| `bash: ./build.sh: Permission denied` (Linux / macOS) | El script no tiene permiso de ejecución. | `chmod +x etapa4_java/build.sh` o `bash etapa4_java/build.sh`. |
 
 ---
 
@@ -1496,7 +1661,7 @@ flowchart LR
 
 ### 14.2 Política académica · `politica.pl`
 
-Todos los parámetros están como **hechos**, de modo que las reglas no contienen constantes y la política puede modificarse (incluso durante la defensa) sin tocar la lógica.
+Todos los parámetros están como **hechos**, de modo que las reglas no contienen constantes y la política puede modificarse sin tocar la lógica.
 
 | Hecho | Significado | Valor actual |
 |---|---|---|
@@ -2200,7 +2365,7 @@ Estado = rechazada, Razon = incompatibilidad('CE1105', 'CE1107').
 ?- exportar_resultados('../data/resultado_politicas.json').
 ```
 
-### 16.4 Modificar la política durante la defensa
+### 16.4 Modificar la política sin reiniciar
 
 Como la política son hechos, se puede cambiar sin tocar las reglas. Después de editar `politica.pl` se recarga con `cargar_politica/1` (o `make.`) y se vuelve a exportar; **no** hace falta volver a cargar las combinaciones.
 
@@ -2215,6 +2380,407 @@ Como la política son hechos, se puede cambiar sin tocar las reglas. Después de
 | `max_porcentaje_carrera('Ingeniería en Computadores', 100)` → `60` | Las combinaciones en las que Computadores aporta más del 60 % de los créditos se rechazan con `balance_carrera`. |
 | Agregar `incompatible_directo('CE1107', 'MA1102').` | Toda combinación con ambos cursos se rechaza con `incompatibilidad` (la simetría es automática). |
 | Reordenar las cláusulas 2 a 4 de `evaluar_combinacion/4` | Cambia la razón reportada en combinaciones que violan varias reglas (ver 15.4); el veredicto no cambia. |
+
+---
+
+## 🟥 17. Arquitectura Orientada a Objetos en Java (`etapa4_java`)
+
+La Etapa 4 está construida en **Java 17+** con **Swing** y cierra la tubería: carga `data/resultado_politicas.json` (Prolog), lo une con `data/output_schedule.json` (C) en un modelo de objetos y lo presenta en una interfaz gráfica para explorar, ordenar y visualizar los horarios. Aplica clases con encapsulamiento, una jerarquía con polimorfismo y los patrones **Strategy** y **Factory** (más Observer y Composite como apoyo).
+
+> [!NOTE]
+> Este módulo **no** genera combinaciones nuevas, **no** valida reglas y **no** recalcula choques: el veredicto y la razón se muestran tal como los emitió Prolog. Los valores que calcula (días, huecos, hora promedio, créditos) sirven solo para **ordenar y mostrar**.
+
+### 17.1 Paquetes y responsabilidades
+
+| Paquete | Clases | Responsabilidad |
+|---|---|---|
+| `com.cemestre.model` | `ElementoHorario` (abstracta), `CursoEval`, `BloqueHorario`, `CombinacionEval` | Dominio encapsulado: atributos `private final`, validación en los constructores y listas expuestas como `unmodifiableList`. |
+| `com.cemestre.io` | `LocalizadorArchivos`, `CatalogoHorarioLoader`, `ResultadoPoliticasLoader`, `TestIngestaMain` | Ubicar, leer y adaptar los JSON de las etapas anteriores al modelo (biblioteca `org.json`). |
+| `com.cemestre.service` | `FiltroService`, `BusquedaService`, `OrdenamientoService` | Fachadas de filtrado, búsqueda y ordenamiento que usa la interfaz. |
+| `com.cemestre.service.filter` | `FiltroCombinacion` y `FiltroEstadoPoliticas`, `FiltroCodigoCurso`, `FiltroMinimoCreditos`, `FiltroCompuestoAnd`, `FiltroCompuestoOr` | Filtros intercambiables y combinables. |
+| `com.cemestre.service.strategy` | `CriterioOrdenamiento` y `OrdenMenosDias`, `OrdenMenosHuecos`, `OrdenHoraPromedioInicio`, `OrdenMayorCreditos`, `TipoCriterio` | Los cuatro criterios de orden (patrón **Strategy**). |
+| `com.cemestre.service.factory` | `CriterioOrdenamientoFactory` | Crea la estrategia a partir de un `TipoCriterio` (patrón **Factory**). |
+| `com.cemestre.ui` | `AppMain`, `VentanaPrincipalUI`, `BannerEstadoCombinacion`, `PanelHorarioSemanal`, `BarraDetalleCurso` | Interfaz gráfica. |
+| `com.cemestre.test` | `PruebasUnitariasEtapa4` | Pruebas unitarias sin bibliotecas externas (sección [19.4](#194-pruebas-unitarias)). |
+
+**Dependencias entre paquetes** (ninguna capa conoce a la de arriba: el modelo no sabe que existe la interfaz):
+
+```mermaid
+flowchart LR
+    UI["ui"] --> SERV["service<br/>(filter · strategy · factory)"]
+    UI --> IO["io"]
+    UI --> MOD["model"]
+    SERV --> MOD
+    IO --> MOD
+    IO --> JSON["org.json<br/>(lib/)"]
+```
+
+### 17.2 Modelo de dominio: jerarquía y polimorfismo · `model`
+
+`ElementoHorario` es la **clase abstracta** raíz. Guarda lo común (código y descripción) y declara tres métodos abstractos que cada subclase implementa a su manera:
+
+| Método abstracto | `CursoEval` | `BloqueHorario` |
+|---|---|---|
+| `getCreditosAportados()` | Los créditos del curso. | `0` (un bloque no aporta créditos). |
+| `getBloquesAsociados()` | Sus bloques de clase. | Una lista con él mismo. |
+| `resumenPolimorfico()` | `[Curso] [CE1107] Fundamentos… (Grupo 1, 4 créd.)` | `[Bloque] MARTES 13:00 - 14:50 (780-890 min)` |
+
+**Polimorfismo en uso:** `CombinacionEval.obtenerTotalCreditos()` y `obtenerTodosLosBloques()` recorren sus cursos como `ElementoHorario` (`getElementosComoBase()`) y llaman a los métodos abstractos sin saber el tipo concreto. Todos los criterios de orden y el calendario trabajan sobre `obtenerTodosLosBloques()`.
+
+```mermaid
+classDiagram
+    direction LR
+    class ElementoHorario {
+        <<abstract>>
+        -String codigo
+        -String descripcion
+        +getCodigo() String
+        +getCreditosAportados()* int
+        +getBloquesAsociados()* List~BloqueHorario~
+        +resumenPolimorfico()* String
+    }
+    class CursoEval {
+        -String nombre
+        -int grupo
+        -int creditos
+        -List~BloqueHorario~ bloques
+        +getNombre() String
+        +getGrupo() int
+        +getBloques() List~BloqueHorario~
+    }
+    class BloqueHorario {
+        -String dia
+        -int horaInicioMin
+        -int horaFinMin
+        +getRangoFormateado() String
+        +formatearMinutos(int)$ String
+    }
+    class CombinacionEval {
+        -int idCombinacion
+        -boolean cumplePoliticas
+        -String razon
+        -List~CursoEval~ cursos
+        +obtenerTodosLosBloques() List~BloqueHorario~
+        +obtenerTotalCreditos() int
+    }
+    ElementoHorario <|-- CursoEval
+    ElementoHorario <|-- BloqueHorario
+    CombinacionEval "1" o-- "*" CursoEval
+    CursoEval "1" *-- "*" BloqueHorario
+```
+
+**Encapsulamiento:** todos los atributos son `private final`; los constructores rechazan datos inválidos (día vacío, hora de fin menor que la de inicio, créditos negativos) con `IllegalArgumentException`, normalizan los códigos a mayúsculas y copian las listas recibidas. Los *getters* de listas devuelven vistas no modificables, así que nadie puede alterar una combinación después de cargada.
+
+### 17.3 Carga y unificación de datos · `io`
+
+| Clase | Entrada | Qué hace |
+|---|---|---|
+| `LocalizadorArchivos` | Nombre del archivo | Busca `data/<archivo>` en la carpeta de trabajo y hasta 3 niveles hacia arriba, y luego junto al `.jar` (o a las clases compiladas) y hasta 4 niveles hacia arriba. Devuelve `Optional<Path>`. Así el programa funciona desde la raíz, desde `etapa4_java/`, desde IntelliJ o con doble clic en el `.jar`, sin rutas absolutas. |
+| `CatalogoHorarioLoader` | `output_schedule.json` (C) | Recorre `courses[].groups[]` y crea un mapa con clave `CÓDIGO#grupo` (por ejemplo `CE1107#1`) hacia `InfoGrupoCatalogo` (nombre, créditos, carrera, área y bloques). Convierte `day` (1–6) a `LUNES`…`SABADO` y las horas militares (`1300`) a minutos desde las 00:00 (`780`). |
+| `ResultadoPoliticasLoader` | `resultado_politicas.json` (Prolog) + el mapa anterior | Por cada objeto lee `id_combinacion`, `cumple_politicas`, `razon` y los pares `{codigo, grupo}`, busca cada par en el mapa y crea `CursoEval` completos dentro de una `CombinacionEval`. |
+
+**Contrato de entrada (Prolog → Java):**
+
+```json
+{
+  "id_combinacion": 1,
+  "cumple_politicas": false,
+  "razon": "Cursos incompatibles: CE1107 y CE1105",
+  "cursos": [ {"codigo": "CE1107", "grupo": 1}, {"codigo": "CE1105", "grupo": 1} ]
+}
+```
+
+**Tolerancia a datos incompletos:** si falta un campo se usan valores por defecto (`id` = posición, `cumple_politicas` = `false`, `razon` = vacía). Si un par código-grupo no existe en el catálogo, el curso se crea igual con el código como nombre, 0 créditos y sin bloques: la combinación no se pierde y el problema se nota en pantalla.
+
+### 17.4 Servicios: filtrado, búsqueda y ordenamiento · `service`
+
+| Servicio | Métodos principales | Uso |
+|---|---|---|
+| `FiltroService` | `filtrar(lista, filtro)`, `filtrarAprobadas`, `filtrarRechazadas` | La interfaz arma el filtro según el combo **Estado** y el campo **Código curso** y lo aplica aquí. |
+| `BusquedaService` | `buscarPorCodigoCurso`, `buscarPorEstado`, `buscarPorCodigoYEstado`, `buscarPorId` (devuelve `Optional`) | Búsquedas directas por código de curso o por estado de aprobación (usadas en las pruebas). |
+| `OrdenamientoService` | `setCriterio(TipoCriterio)`, `ordenar(lista)`, `agruparRechazadasPorRazon(lista)` | Guarda la estrategia actual y la aplica; agrupa las rechazadas por razón, de la más frecuente a la menos (resumen bajo la tabla). |
+
+**Filtros** (`FiltroCombinacion` es una interfaz funcional con `cumple(c)` y métodos *default* `aplicar`, `and` y `or`):
+
+| Filtro | Deja pasar |
+|---|---|
+| `FiltroEstadoPoliticas(true / false)` | Solo válidas o solo rechazadas. |
+| `FiltroCodigoCurso("CE1107")` | Combinaciones que incluyen ese curso (sin distinguir mayúsculas). |
+| `FiltroMinimoCreditos(n)` | Combinaciones con al menos `n` créditos. |
+| `FiltroCompuestoAnd` / `FiltroCompuestoOr` | Combinación de varios filtros (`filtroEstado.and(filtroCodigo)`). |
+
+Todos los métodos de ordenamiento y filtrado devuelven **listas nuevas**: la lista original cargada nunca se modifica.
+
+### 17.5 Interfaz gráfica · `ui`
+
+```text
+┌──────────────────────────────────────────────────────────────────────────────────────┐
+│ [Cargar resultado_politicas.json] [Cargar output_schedule.json] [Recargar]  Ordenar por: [Menos huecos ▼] │
+│ Estado: [TODAS ▼]  Código curso: [______] [Filtrar] [Limpiar]                         │
+├───────────────────────────────┬──────────────────────────────────────────────────────┤
+│ Combinaciones evaluadas       │ ✔ Horario válido: cumple todas las políticas         │ ← BannerEstadoCombinacion
+│ ID │Estado │Créd.│Huecos│Razón│   Combinación #4 · 2 cursos · 8 créditos               │
+│ 4  │VÁLIDA │ 8   │0 min │…    ├──────────────────────────────────────────────────────┤
+│ 9  │VÁLIDA │ 8   │0 min │…    │        Lunes   Martes  Miércoles  Jueves  Viernes      │
+│ …  │       │     │      │     │ 07:00                                                  │ ← PanelHorarioSemanal
+│ 1  │RECHAZ.│ 12  │5 h…  │Curs…│  …    ┌──────┐         …                              │
+│                               │  …    └──────┘                                        │
+│ 14 válidas · 3 rechazadas     ├──────────────────────────────────────────────────────┤
+│ • Cursos incompatibles… (3)   │ CE1107 – Fundamentos… | Grupo 1 | 4 créditos | Martes y Jueves 13:00 - 14:50 │ ← BarraDetalleCurso
+└───────────────────────────────┴──────────────────────────────────────────────────────┘
+ Políticas: resultado_politicas.json | Catálogo: output_schedule.json | Total combinaciones: 17
+```
+
+| Componente | Qué muestra | Detalles |
+|---|---|---|
+| `VentanaPrincipalUI` (`JFrame`) | Controles, tabla y vista de la combinación. | Arma la pantalla y delega en los demás componentes. Al cambiar el criterio o un filtro vuelve a ordenar y **mantiene seleccionada** la misma combinación. |
+| Combo **Ordenar por** | Los cuatro criterios con su nombre legible. | Un `ListCellRenderer` pide el nombre a la estrategia: `Factory.crearCriterio(tipo).getNombre()`. |
+| Tabla de combinaciones | ID, estado, créditos, **valor del criterio** y razón. | Filas verdes (válidas) y rojas (rechazadas). La columna del criterio cambia de título (`Días`, `Huecos`, `Inicio prom.`, `Créditos`) para que se entienda por qué quedó en ese orden. |
+| Resumen bajo la tabla | `N válidas · M rechazadas` y las razones más comunes con su cantidad. | Usa `agruparRechazadasPorRazon`. |
+| `BannerEstadoCombinacion` | Verde: **“Horario válido: cumple todas las políticas académicas”**. Rojo: **“Horario rechazado: \<razón exacta de Prolog\>”**. | Ícono ✓ / ✗ dibujado con `Graphics2D` (no depende de que la fuente tenga esos caracteres). La razón completa también queda como *tooltip*. |
+| `PanelHorarioSemanal` | Calendario Lunes–Viernes de 07:00 a 21:00, estilo Tec-Digital. | Dibujado en `paintComponent`. Cada bloque se ubica con `y = (minutoInicio − 420) × 0,75 px` y su alto es la duración real. Muestra **rango de horas, código, nombre y grupo**; color fijo por curso; *tooltip* al pasar el mouse; clic para seleccionar. |
+| `BarraDetalleCurso` | Detalle del curso clickeado (código, nombre, grupo, créditos y días agrupados por horario). | Observa al calendario (sección [18.3](#183-observer--selección-de-un-curso-en-el-calendario)). |
+
+### 17.6 Flujo de una interacción
+
+```mermaid
+sequenceDiagram
+    actor E as Estudiante
+    participant V as VentanaPrincipalUI
+    participant O as OrdenamientoService
+    participant F as CriterioOrdenamientoFactory
+    participant S as CriterioOrdenamiento (Strategy)
+    participant B as BannerEstadoCombinacion
+    participant P as PanelHorarioSemanal
+    participant D as BarraDetalleCurso
+
+    E->>V: elige "Menos días en el TEC"
+    V->>O: setCriterio(MENOS_DIAS)
+    O->>F: crearCriterio(MENOS_DIAS)
+    F-->>O: new OrdenMenosDias()
+    V->>O: ordenar(filtradas)
+    O->>S: ordenar(filtradas)
+    S-->>V: lista nueva ordenada
+    V->>V: refresca la tabla y conserva la selección
+    E->>V: selecciona la combinación #5
+    V->>B: mostrar(#5)
+    V->>P: mostrarCombinacion(#5)
+    E->>P: clic en el bloque de CE1107
+    P->>D: cursoSeleccionado(CE1107)
+    D-->>E: "CE1107 – … | Grupo 1 | 4 créditos | Martes y Jueves 13:00 - 14:50"
+```
+
+---
+
+## 🟥 18. Patrones de Diseño de la Etapa 4
+
+| Patrón | Dónde | Problema que resuelve |
+|---|---|---|
+| **Strategy** ✅ | `service/strategy/` | Cambiar el criterio de orden en tiempo de ejecución sin `if`/`switch` en el código que ordena. |
+| **Factory** ✅ | `service/factory/CriterioOrdenamientoFactory` | Crear la estrategia correcta a partir de la opción elegida en la interfaz, en un único lugar. |
+| Observer | `ui/PanelHorarioSemanal` → `ui/BarraDetalleCurso` | Avisar la selección de un curso sin que el calendario conozca la barra. |
+| Composite | `service/filter/FiltroCompuestoAnd` y `FiltroCompuestoOr` | Tratar un grupo de filtros igual que un filtro simple. |
+
+Los dos patrones que se entregan como requisito son **Strategy** y **Factory** (✅). Observer y Composite son de apoyo. No se usa Singleton.
+
+### 18.1 Strategy · criterios de orden
+
+`CriterioOrdenamiento` define el contrato `ordenar(lista)` y `getNombre()`. Cada criterio es una clase que lo implementa, y `OrdenamientoService` (el **contexto**) guarda la estrategia actual y solo llama a `criterioActual.ordenar(...)`. Agregar un quinto criterio es crear una clase nueva, un valor en `TipoCriterio` y un caso en la Factory, sin tocar la interfaz ni el servicio.
+
+```mermaid
+classDiagram
+    direction LR
+    class CriterioOrdenamiento {
+        <<interface>>
+        +ordenar(List~CombinacionEval~) List~CombinacionEval~
+        +getNombre() String
+    }
+    class OrdenMenosDias {
+        +contarDiasUnicos(CombinacionEval) int
+    }
+    class OrdenMenosHuecos {
+        +calcularTotalHuecosMin(CombinacionEval) int
+    }
+    class OrdenHoraPromedioInicio {
+        +calcularPromedioInicio(CombinacionEval) double
+    }
+    class OrdenMayorCreditos
+    class OrdenamientoService {
+        -CriterioOrdenamiento criterioActual
+        +setCriterio(TipoCriterio)
+        +ordenar(List~CombinacionEval~) List~CombinacionEval~
+        +agruparRechazadasPorRazon(List~CombinacionEval~) Map
+    }
+    CriterioOrdenamiento <|.. OrdenMenosDias
+    CriterioOrdenamiento <|.. OrdenMenosHuecos
+    CriterioOrdenamiento <|.. OrdenHoraPromedioInicio
+    CriterioOrdenamiento <|.. OrdenMayorCreditos
+    OrdenamientoService o--> CriterioOrdenamiento : criterioActual
+```
+
+### 18.2 Factory · creación de la estrategia
+
+`CriterioOrdenamientoFactory.crearCriterio(TipoCriterio)` traduce la opción del combo (un valor del `enum`) en el objeto concreto. La interfaz y el servicio nunca hacen `new OrdenMenosDias()`: dependen solo de la interfaz `CriterioOrdenamiento`. La Factory también la usa el combo para mostrar el nombre legible de cada opción.
+
+```mermaid
+classDiagram
+    direction LR
+    class TipoCriterio {
+        <<enumeration>>
+        MENOS_DIAS
+        MENOS_HUECOS
+        HORA_PROMEDIO_INICIO
+        MAYOR_CREDITOS
+    }
+    class CriterioOrdenamientoFactory {
+        +crearCriterio(TipoCriterio)$ CriterioOrdenamiento
+    }
+    class CriterioOrdenamiento {
+        <<interface>>
+    }
+    class VentanaPrincipalUI
+    class OrdenamientoService
+    VentanaPrincipalUI ..> TipoCriterio : el usuario elige
+    VentanaPrincipalUI ..> CriterioOrdenamientoFactory : nombre del combo
+    OrdenamientoService ..> CriterioOrdenamientoFactory : setCriterio(tipo)
+    CriterioOrdenamientoFactory ..> TipoCriterio
+    CriterioOrdenamientoFactory ..> CriterioOrdenamiento : crea
+```
+
+### 18.3 Observer · selección de un curso en el calendario
+
+`PanelHorarioSemanal` es el **sujeto**: mantiene una lista de `OyenteSeleccionCurso` y, cuando el usuario hace clic en un bloque (o cambia la combinación), llama a `cursoSeleccionado(curso)` de cada uno. `BarraDetalleCurso` es el **observador**: implementa la interfaz y actualiza su texto. El calendario no conoce a la barra; se podría agregar otro observador (por ejemplo, un resumen de créditos) sin modificarlo.
+
+```mermaid
+classDiagram
+    direction LR
+    class OyenteSeleccionCurso {
+        <<interface>>
+        +cursoSeleccionado(CursoEval)
+    }
+    class PanelHorarioSemanal {
+        -List~OyenteSeleccionCurso~ oyentes
+        +agregarOyenteSeleccion(OyenteSeleccionCurso)
+        +seleccionarCurso(CursoEval)
+        +mostrarCombinacion(CombinacionEval)
+    }
+    class BarraDetalleCurso {
+        +cursoSeleccionado(CursoEval)
+    }
+    PanelHorarioSemanal o--> OyenteSeleccionCurso : notifica
+    OyenteSeleccionCurso <|.. BarraDetalleCurso
+```
+
+### 18.4 Composite · filtros combinables
+
+`FiltroCompuestoAnd` y `FiltroCompuestoOr` implementan `FiltroCombinacion` y contienen una lista de `FiltroCombinacion`. Para la interfaz, un filtro compuesto se usa igual que uno simple (`filtroService.filtrar(lista, filtro)`), y los métodos *default* `and` / `or` permiten encadenarlos: `new FiltroEstadoPoliticas(true).and(new FiltroCodigoCurso("CE1107"))`.
+
+```mermaid
+classDiagram
+    direction LR
+    class FiltroCombinacion {
+        <<interface>>
+        +cumple(CombinacionEval) boolean
+        +aplicar(List) List
+        +and(FiltroCombinacion) FiltroCombinacion
+        +or(FiltroCombinacion) FiltroCombinacion
+    }
+    FiltroCombinacion <|.. FiltroEstadoPoliticas
+    FiltroCombinacion <|.. FiltroCodigoCurso
+    FiltroCombinacion <|.. FiltroMinimoCreditos
+    FiltroCombinacion <|.. FiltroCompuestoAnd
+    FiltroCombinacion <|.. FiltroCompuestoOr
+    FiltroCompuestoAnd o--> "*" FiltroCombinacion
+    FiltroCompuestoOr o--> "*" FiltroCombinacion
+```
+
+---
+
+## 🟥 19. Decisiones de Diseño de la Etapa 4
+
+### 19.1 Criterios de orden
+
+Todos los criterios desempatan por `id_combinacion` (de menor a mayor), así que el orden es siempre el mismo para los mismos datos.
+
+| Criterio (`TipoCriterio`) | Cálculo | Orden |
+|---|---|---|
+| **Menos días en el TEC** (`MENOS_DIAS`) | Cantidad de días distintos entre todos los bloques de la combinación. | Ascendente. |
+| **Menos huecos** (`MENOS_HUECOS`) | Por cada día, ordena los bloques por hora de inicio y suma los minutos libres entre el fin de un bloque y el inicio del siguiente. | Ascendente. |
+| **Hora promedio de inicio** (`HORA_PROMEDIO_INICIO`) | Promedio, en minutos, de la hora de inicio de todos los bloques. Una combinación sin bloques va al final. | Ascendente (más temprano primero). |
+| **Mayor cantidad de créditos** (`MAYOR_CREDITOS`) · *criterio del grupo* | Suma de créditos de los cursos (polimórfica, vía `getCreditosAportados()`). | Descendente. Prioriza la carga académica más alta. |
+
+**Primeras tres posiciones con los datos del repositorio** (17 combinaciones):
+
+| Criterio | 1.º | 2.º | 3.º |
+|---|---|---|---|
+| Menos días en el TEC | #5 · 2 días (rechazada) | #1 · 3 días (rechazada) | #2 · 3 días (rechazada) |
+| Menos huecos | #4 · 0 min | #9 · 0 min | #14 · 0 min |
+| Hora promedio de inicio | #17 · 8:53 | #16 · 9:20 | #10 · 9:24 |
+| Mayor cantidad de créditos | #6 · 13 cr | #1 · 12 cr (rechazada) | #7 · 12 cr |
+
+> [!TIP]
+> El orden se aplica a la lista **ya filtrada**. Para ordenar solo las válidas se elige `Estado: VALIDAS`. Así se ve, por ejemplo, que en “Menos días” las tres primeras de la lista completa están rechazadas por incompatibilidad.
+
+### 19.2 Cumplimiento de los requerimientos de la etapa
+
+| Requerimiento | Dónde se cumple |
+|---|---|
+| 1. Cargar los archivos de entrada | `ResultadoPoliticasLoader` y `CatalogoHorarioLoader` (sección [17.3](#173-carga-y-unificación-de-datos--io)); carga automática, por argumentos o con los botones **Cargar…** / **Recargar**. |
+| 2. Modelar el dominio con clases con encapsulamiento | Paquete `model` (sección [17.2](#172-modelo-de-dominio-jerarquía-y-polimorfismo--model)). |
+| 3. Jerarquía (interface o clase abstracta con 2+ subclases) y polimorfismo | `ElementoHorario` → `CursoEval`, `BloqueHorario`. También las interfaces `CriterioOrdenamiento` (4 implementaciones), `FiltroCombinacion` (5) y `OyenteSeleccionCurso`. |
+| 4. Al menos 4 criterios de orden intercambiables | Menos días, menos huecos, hora promedio de inicio y mayor cantidad de créditos (sección [19.1](#191-criterios-de-orden)). |
+| 5. Al menos 2 patrones (sin Singleton) | **Strategy** y **Factory** (sección [18](#-18-patrones-de-diseño-de-la-etapa-4)); además Observer y Composite. |
+| 6. Interfaz con lista (válidas y rechazadas con razón), selector de criterio y horario semanal | `VentanaPrincipalUI`, `BannerEstadoCombinacion`, `PanelHorarioSemanal` (sección [17.5](#175-interfaz-gráfica--ui)). |
+| Horario con código, nombre y grupo, ubicado en su bloque | `PanelHorarioSemanal`: cada bloque se dibuja en su día y a la altura de su hora real. |
+| No generar combinaciones, no validar reglas, no recalcular choques | Solo se leen y muestran los datos de las Etapas 1 y 3. |
+| Código organizado por paquetes | `com.cemestre.{model, io, service.{filter, strategy, factory}, ui, test}`. |
+| Ejecutable con `java -jar` (versión JDK) | `build.bat` / `build.sh` generan `dist/CEmestre.jar`; compilado con JDK 21 para Java 17 (`--release 17`); requiere JDK/JRE 17+ (sección [9.5](#95--etapa-4--java)). |
+
+### 19.3 Otras decisiones de diseño
+
+| # | Decisión | Alternativa descartada | Justificación |
+|:-:|---|---|---|
+| 1 | **Unir Prolog con el catálogo de C** mediante un mapa `CÓDIGO#grupo`. | Usar solo `resultado_politicas.json`. | Prolog exporta solo código y grupo; el nombre, los créditos y los bloques necesarios para dibujar el horario están en `output_schedule.json`. El mapa da búsquedas en O(1). |
+| 2 | **Horas en minutos** (`int`) dentro del modelo. | Guardar `"13:00"` o la hora militar `1300`. | Restar, comparar y promediar es directo (huecos, hora promedio y posición en el calendario). Se formatea solo al mostrar. |
+| 3 | **Calendario dibujado con `Graphics2D`** (`paintComponent`). | Una grilla de `JLabel` con `GridLayout`. | Una grilla obliga a filas de tamaño fijo; dibujando, cada bloque ocupa exactamente su duración real, como en el Tec-Digital. |
+| 4 | **La interfaz se divide en componentes** (banner, calendario y barra). | Una sola clase de ventana con todo el dibujo. | Cada clase tiene una sola responsabilidad y la ventana solo coordina. |
+| 5 | **Fat jar** con `org.json` dentro. | Pedir `-cp lib/json-20260814.jar` al ejecutar. | Cumple “ejecutable con `java -jar`” con un único archivo. |
+| 6 | **`--release 17`** al compilar. | Compilar para la versión del JDK instalado (21). | El `.jar` corre en cualquier Java 17+, no solo en equipos con JDK 21. |
+| 7 | **`LocalizadorArchivos`** en lugar de rutas fijas. | Rutas absolutas de una máquina. | Funciona en cualquier equipo y desde cualquier carpeta del proyecto. |
+| 8 | **El `.jar` no se versiona**; se genera con `build.bat` / `build.sh`. | Subir `dist/CEmestre.jar`. | El repositorio solo guarda fuentes; evita un binario desactualizado respecto al código. |
+| 9 | **Color fijo por curso** (orden alfabético de código sobre la paleta). | Color según la posición del curso en cada combinación. | Al pasar de una combinación a otra, el mismo curso se reconoce por su color. |
+| 10 | **Listas nuevas al filtrar y ordenar.** | Ordenar la lista original. | Los datos cargados no cambian; quitar un filtro siempre recupera el conjunto completo. |
+
+### 19.4 Pruebas unitarias
+
+`com.cemestre.test.PruebasUnitariasEtapa4` es un `main` con aserciones propias (no requiere JUnit), para que se ejecute igual en cualquier equipo con `build.bat test` / `build.sh test` o:
+
+```powershell
+java -cp etapa4_java\dist\CEmestre.jar com.cemestre.test.PruebasUnitariasEtapa4
+```
+
+| Grupo | Qué verifica |
+|---|---|
+| Carga y unificación | Con JSON temporales: índice del catálogo, conversión de días y horas a minutos, créditos y bloques unificados. |
+| Curso fuera del catálogo | La combinación se crea igual, con 0 créditos y sin bloques. |
+| Los 4 criterios | La Factory devuelve la clase correcta y cada estrategia deja primero la combinación esperada. |
+| Búsquedas | Por código (sin distinguir mayúsculas), por estado, combinadas y por ID (`Optional.empty` si no existe). |
+| Jerarquía polimórfica | Créditos, bloques y resumen de `CursoEval` y `BloqueHorario` vistos como `ElementoHorario`. |
+| Filtros compuestos | `and` / `or` entre filtros. |
+| Agrupación y bordes | Rechazadas por razón (la más frecuente primero), razón vacía y filtro nulo. |
+
+Resultado esperado: `Resumen pruebas -> Pasadas: 33 | Fallidas: 0`.
+
+### 19.5 Limitaciones conocidas
+
+| Limitación | Detalle |
+|---|---|
+| **Los dos JSON deben venir de la misma ejecución.** | Si `resultado_politicas.json` menciona un código-grupo que no está en `output_schedule.json`, ese curso aparece con el código como nombre, 0 créditos y sin bloques. Se soluciona volviendo a ejecutar las etapas en orden. |
+| **Calendario de lunes a viernes, de 07:00 a 21:00.** | El catálogo actual no tiene clases el sábado ni fuera de ese rango. Un bloque de sábado no se dibuja y uno fuera del horario se recorta; se cambia con las constantes `DIAS_CLAVE` y `MINUTO_INICIO` / `MINUTO_FIN` de `PanelHorarioSemanal`. |
+| **Sin aula.** | El catálogo no tiene aula; en su lugar el bloque muestra el grupo. |
+| **Paleta de 8 colores.** | Con más de 8 cursos distintos en los datos, los colores se repiten. |
+| **Valor del criterio por `instanceof`.** | La columna del criterio en la tabla identifica la estrategia con `instanceof`. Una alternativa más polimórfica sería un método `valorParaMostrar(CombinacionEval)` en `CriterioOrdenamiento`. |
+| **Requiere Java 17+.** | Con Java 8 el `.jar` lanza `UnsupportedClassVersionError`. |
 
 ---
 

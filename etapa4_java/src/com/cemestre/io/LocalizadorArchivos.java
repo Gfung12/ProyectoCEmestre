@@ -7,18 +7,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Busca los archivos de entrada (salidas de C y Prolog) dentro de la carpeta
- * {@code data/} del proyecto, sin depender de rutas absolutas de una máquina.
- *
- * Orden de búsqueda:
- * <ol>
- *   <li>Desde la carpeta de trabajo actual y hasta 3 carpetas hacia arriba
- *       (sirve al correr desde la raíz, desde etapa4_java o desde IntelliJ).</li>
- *   <li>Desde la ubicación del .jar o de las clases compiladas y hasta 4 carpetas
- *       hacia arriba (sirve al hacer doble clic en el .jar o correrlo desde otra carpeta).</li>
- * </ol>
- */
 public final class LocalizadorArchivos {
 
     public static final String CARPETA_DATOS = "data";
@@ -32,7 +20,7 @@ public final class LocalizadorArchivos {
         // Clase utilitaria: no se instancia
     }
 
-    /** Busca {@code data/<nombreArchivo>}; vacío si no lo encuentra en ninguna carpeta candidata. */
+    // Busca {@code data/<nombreArchivo>}; vacío si no lo encuentra en ninguna carpeta candidata.
     public static Optional<Path> buscarArchivoDatos(String nombreArchivo) {
         for (Path base : carpetasBase()) {
             Path candidato = base.resolve(CARPETA_DATOS).resolve(nombreArchivo).normalize();
@@ -51,7 +39,7 @@ public final class LocalizadorArchivos {
         return buscarArchivoDatos(ARCHIVO_CATALOGO);
     }
 
-    /** Carpetas donde se intentará encontrar {@code data/}, en orden de prioridad. */
+    // Carpetas donde se intentará encontrar {@code data/}, en orden de prioridad.
     private static List<Path> carpetasBase() {
         List<Path> bases = new ArrayList<>();
         agregarConPadres(bases, Path.of("").toAbsolutePath(), NIVELES_DESDE_TRABAJO);
@@ -69,7 +57,7 @@ public final class LocalizadorArchivos {
         }
     }
 
-    /** Carpeta que contiene el .jar (o la carpeta raíz de las clases compiladas). */
+    // Carpeta que contiene el .jar (o la carpeta raíz de las clases compiladas).
     private static Optional<Path> ubicacionDelPrograma() {
         try {
             Path origen = Path.of(LocalizadorArchivos.class.getProtectionDomain()

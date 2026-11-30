@@ -5,16 +5,6 @@ import javax.swing.UIManager;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-/**
- * Punto de entrada de la Etapa 4.
- *
- * Uso:
- * <pre>
- *   java -jar CEmestre.jar                                  (busca data/ automáticamente)
- *   java -jar CEmestre.jar &lt;resultado_politicas.json&gt;
- *   java -jar CEmestre.jar &lt;resultado_politicas.json&gt; &lt;output_schedule.json&gt;
- * </pre>
- */
 public class AppMain {
 
     public static void main(String[] args) {
@@ -32,7 +22,7 @@ public class AppMain {
         });
     }
 
-    /** Devuelve la ruta si el archivo existe; si no, avisa por consola y devuelve null (se busca en data/). */
+    // Devuelve la ruta si el archivo existe; si no, avisa por consola y devuelve null (se busca en data/).
     private static Path rutaExistente(String texto) {
         Path ruta = Path.of(texto).toAbsolutePath().normalize();
         if (Files.isRegularFile(ruta)) {

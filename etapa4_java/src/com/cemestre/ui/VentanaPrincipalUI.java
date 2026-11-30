@@ -60,15 +60,10 @@ public class VentanaPrincipalUI extends JFrame {
     private PanelHorarioSemanal panelHorario;
     private BarraDetalleCurso barraDetalle;
 
-    /** Abre la ventana buscando los archivos en la carpeta data/ del proyecto. */
     public VentanaPrincipalUI() {
         this(null, null);
     }
 
-    /**
-     * Abre la ventana con rutas indicadas (por ejemplo, desde la línea de comandos).
-     * Si alguna es null, esa se busca en la carpeta data/ del proyecto.
-     */
     public VentanaPrincipalUI(Path rutaPoliticas, Path rutaCatalogo) {
         super("CEmestre - Constructor de Horarios (Etapa 4)");
         inicializarComponentes();
@@ -249,10 +244,6 @@ public class VentanaPrincipalUI extends JFrame {
         return panelBottom;
     }
 
-    /**
-     * Carga los archivos al abrir la ventana. Si vienen rutas por argumento se usan esas;
-     * si no, se buscan en la carpeta data/ del proyecto.
-     */
     private void intentarCargaInicialAutomatica(Path politicasIndicadas, Path catalogoIndicado) {
         Path pol = politicasIndicadas != null
                 ? politicasIndicadas
@@ -391,7 +382,6 @@ public class VentanaPrincipalUI extends JFrame {
         return r.trim();
     }
 
-    /** "50 válidas · 12 rechazadas" + las razones de rechazo más comunes (sobre todos los datos). */
     private void actualizarResumenEstados() {
         long validas = combinacionesOriginales.stream().filter(CombinacionEval::isCumplePoliticas).count();
         long rechazadas = combinacionesOriginales.size() - validas;
@@ -414,7 +404,6 @@ public class VentanaPrincipalUI extends JFrame {
         lblResumenEstados.setText(html.append("</html>").toString());
     }
 
-    /** Texto del encabezado de la columna del criterio. */
     private String encabezadoCriterio(CriterioOrdenamiento criterio) {
         if (criterio instanceof OrdenMenosDias) return "Días";
         if (criterio instanceof OrdenMenosHuecos) return "Huecos";
@@ -422,7 +411,6 @@ public class VentanaPrincipalUI extends JFrame {
         return "Créditos";
     }
 
-    /** Valor de la combinación según el criterio, para que se entienda por qué quedó en ese orden. */
     private String valorCriterio(CriterioOrdenamiento criterio, CombinacionEval c) {
         if (criterio instanceof OrdenMenosDias dias) {
             return String.valueOf(dias.contarDiasUnicos(c));
@@ -437,7 +425,6 @@ public class VentanaPrincipalUI extends JFrame {
         return String.valueOf(c.obtenerTotalCreditos());
     }
 
-    /** 100 -> "1 h 40 min", 0 -> "0 min". */
     private static String formatearDuracion(int minutos) {
         if (minutos < 60) {
             return minutos + " min";
