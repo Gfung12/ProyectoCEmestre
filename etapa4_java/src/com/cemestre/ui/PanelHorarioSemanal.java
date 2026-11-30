@@ -20,8 +20,12 @@ import java.awt.Stroke;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeSet;
 
 /**
  * Vista del horario semanal estilo calendario (similar al del Tec-Digital).
@@ -80,6 +84,9 @@ public class PanelHorarioSemanal extends JPanel {
     /** Bloques dibujados en el último repintado; sirven para saber qué bloque se clickeó. */
     private final List<BloqueDibujado> bloquesDibujados = new ArrayList<>();
 
+    /** Color fijo de cada curso (código -> color), igual en todas las combinaciones. */
+    private final Map<String, Color> coloresPorCurso = new HashMap<>();
+
     /** Curso que el usuario seleccionó con un clic (null = ninguno). */
     private CursoEval cursoSeleccionado;
 
@@ -129,6 +136,20 @@ public class PanelHorarioSemanal extends JPanel {
         this.cursoSeleccionado = curso;
         for (OyenteSeleccionCurso oyente : oyentes) {
             oyente.cursoSeleccionado(curso);
+        }
+        repaint();
+    }
+
+    /**
+     * Asigna un color de la paleta a cada curso, en orden alfabético de código.
+     * Así un curso se ve del mismo color sin importar qué combinación se mire.
+     */
+    public void definirCursosConocidos(Collection<String> codigos) {
+        coloresPorCurso.clear();
+        int i = 0;
+        for (String codigo : new TreeSet<>(codigos)) {
+            coloresPorCurso.put(codigo, PALETA_CURSOS[i % PALETA_CURSOS.length]);
+            i++;
         }
         repaint();
     }
@@ -184,7 +205,8 @@ public class PanelHorarioSemanal extends JPanel {
     @Override
     public Dimension getPreferredSize() {
         int altoGrilla = (int) Math.round((MINUTO_FIN - MINUTO_INICIO) * PIXELES_POR_MINUTO);
-        return new Dimension(800, ALTO_ENCABEZADO + altoGrilla + 2 * MARGEN);
+        // Ancho mínimo razonable; el panel se estira hasta llenar el espacio disponible
+        return new Dimension(600, ALTO_ENCABEZADO + altoGrilla + 2 * MARGEN);
     }
 
     // =====================================================================
@@ -278,7 +300,9 @@ public class PanelHorarioSemanal extends JPanel {
         List<CursoEval> cursos = combinacion.getCursos();
         for (int indiceCurso = 0; indiceCurso < cursos.size(); indiceCurso++) {
             CursoEval curso = cursos.get(indiceCurso);
-            Color colorCurso = PALETA_CURSOS[indiceCurso % PALETA_CURSOS.length];
+            // Color fijo del curso; si no se conoce, se usa su posición en la combinación
+            Color colorCurso = coloresPorCurso.getOrDefault(curso.getCodigo(),
+                    PALETA_CURSOS[indiceCurso % PALETA_CURSOS.length]);
 
             for (BloqueHorario bloque : curso.getBloques()) {
                 int columna = indiceDeDia(bloque.getDia());

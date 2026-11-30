@@ -1,2 +1,6 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Scripts de compilacion de la Etapa 4: .sh siempre con LF (bash) y .bat con CRLF (cmd)
+*.sh  text eol=lf
+*.bat text eol=crlf

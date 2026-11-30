@@ -1,0 +1,4 @@
+Manifest-Version: 1.0
+Main-Class: com.cemestre.ui.AppMain
+Implementation-Title: CEmestre - Etapa 4 (Java)
+Implementation-Version: 1.0

@@ -5,34 +5,19 @@ import com.cemestre.model.BloqueHorario;
 import com.cemestre.model.CombinacionEval;
 import com.cemestre.model.CursoEval;
 
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 
 public class TestIngestaMain {
 
-    private static Path resolverRuta(String... candidatos) {
-        for (String c : candidatos) {
-            Path p = Path.of(c);
-            if (Files.exists(p) && Files.isRegularFile(p)) {
-                return p;
-            }
-        }
-        return Path.of(candidatos[0]);
-    }
-
     public static void main(String[] args) throws Exception {
-        Path rutaCatalogo = resolverRuta(
-                "data/output_schedule.json",
-                "../data/output_schedule.json",
-                "D:/ProyectoCEmestre/data/output_schedule.json"
-        );
-        Path rutaPoliticas = resolverRuta(
-                "data/resultado_politicas.json",
-                "../data/resultado_politicas.json",
-                "D:/ProyectoCEmestre/data/resultado_politicas.json"
-        );
+        Path rutaCatalogo = LocalizadorArchivos.buscarCatalogo()
+                .orElseThrow(() -> new IllegalStateException(
+                        "No se encontró data/" + LocalizadorArchivos.ARCHIVO_CATALOGO));
+        Path rutaPoliticas = LocalizadorArchivos.buscarPoliticas()
+                .orElseThrow(() -> new IllegalStateException(
+                        "No se encontró data/" + LocalizadorArchivos.ARCHIVO_POLITICAS));
 
         CatalogoHorarioLoader catalogoLoader = new CatalogoHorarioLoader();
         Map<String, InfoGrupoCatalogo> mapaGrupos = catalogoLoader.cargarMapaGrupos(rutaCatalogo);

@@ -2,13 +2,19 @@ package com.cemestre.ui;
 
 import com.cemestre.io.CatalogoHorarioLoader;
 import com.cemestre.io.CatalogoHorarioLoader.InfoGrupoCatalogo;
+import com.cemestre.io.LocalizadorArchivos;
 import com.cemestre.io.ResultadoPoliticasLoader;
 import com.cemestre.model.CombinacionEval;
 import com.cemestre.service.FiltroService;
 import com.cemestre.service.OrdenamientoService;
+import com.cemestre.service.factory.CriterioOrdenamientoFactory;
 import com.cemestre.service.filter.FiltroCodigoCurso;
 import com.cemestre.service.filter.FiltroCombinacion;
 import com.cemestre.service.filter.FiltroEstadoPoliticas;
+import com.cemestre.service.strategy.CriterioOrdenamiento;
+import com.cemestre.service.strategy.OrdenHoraPromedioInicio;
+import com.cemestre.service.strategy.OrdenMenosDias;
+import com.cemestre.service.strategy.OrdenMenosHuecos;
 import com.cemestre.service.strategy.TipoCriterio;
 
 import javax.swing.*;
@@ -16,13 +22,18 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
-import java.io.File;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class VentanaPrincipalUI extends JFrame {
+
+    // Índice de la columna que muestra el valor del criterio de orden elegido
+    private static final int COLUMNA_CRITERIO = 3;
 
     private final CatalogoHorarioLoader catalogoLoader = new CatalogoHorarioLoader();
     private final ResultadoPoliticasLoader politicasLoader = new ResultadoPoliticasLoader();
@@ -39,6 +50,7 @@ public class VentanaPrincipalUI extends JFrame {
     private JComboBox<String> comboEstado;
     private JTextField txtFiltroCodigo;
     private JLabel lblArchivosCargados;
+    private JLabel lblResumenEstados;
 
     private DefaultTableModel modeloTablaCombinaciones;
     private JTable tablaCombinaciones;
@@ -48,10 +60,19 @@ public class VentanaPrincipalUI extends JFrame {
     private PanelHorarioSemanal panelHorario;
     private BarraDetalleCurso barraDetalle;
 
+    /** Abre la ventana buscando los archivos en la carpeta data/ del proyecto. */
     public VentanaPrincipalUI() {
+        this(null, null);
+    }
+
+    /**
+     * Abre la ventana con rutas indicadas (por ejemplo, desde la línea de comandos).
+     * Si alguna es null, esa se busca en la carpeta data/ del proyecto.
+     */
+    public VentanaPrincipalUI(Path rutaPoliticas, Path rutaCatalogo) {
         super("CEmestre - Constructor de Horarios (Etapa 4)");
         inicializarComponentes();
-        intentarCargaInicialAutomatica();
+        intentarCargaInicialAutomatica(rutaPoliticas, rutaCatalogo);
     }
 
     private void inicializarComponentes() {
@@ -83,6 +104,19 @@ public class VentanaPrincipalUI extends JFrame {
         btnRecargar.addActionListener(e -> cargarDatos(rutaPoliticasActual, rutaCatalogoActual));
 
         comboCriterio = new JComboBox<>(TipoCriterio.values());
+        // Muestra "Menos huecos" en vez de MENOS_HUECOS: la Factory crea la estrategia
+        // y cada estrategia sabe decir su propio nombre (polimorfismo con getNombre()).
+        comboCriterio.setRenderer(new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value, int index,
+                                                          boolean isSelected, boolean cellHasFocus) {
+                super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                if (value instanceof TipoCriterio tipo) {
+                    setText(CriterioOrdenamientoFactory.crearCriterio(tipo).getNombre());
+                }
+                return this;
+            }
+        });
         comboCriterio.setSelectedItem(TipoCriterio.MENOS_HUECOS);
         comboCriterio.addActionListener(e -> aplicarOrdenYFiltros());
 
@@ -123,7 +157,7 @@ public class VentanaPrincipalUI extends JFrame {
     }
 
     private JSplitPane crearPanelCentralDividido() {
-        String[] columnas = {"ID", "Estado", "Créditos", "Razón / Detalle"};
+        String[] columnas = {"ID", "Estado", "Créditos", "Criterio", "Razón / Detalle"};
         modeloTablaCombinaciones = new DefaultTableModel(columnas, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -137,6 +171,8 @@ public class VentanaPrincipalUI extends JFrame {
         tablaCombinaciones.getColumnModel().getColumn(0).setMaxWidth(55);
         tablaCombinaciones.getColumnModel().getColumn(1).setMaxWidth(95);
         tablaCombinaciones.getColumnModel().getColumn(2).setMaxWidth(75);
+        tablaCombinaciones.getColumnModel().getColumn(COLUMNA_CRITERIO).setMaxWidth(95);
+        tablaCombinaciones.getColumnModel().getColumn(COLUMNA_CRITERIO).setPreferredWidth(85);
 
         tablaCombinaciones.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
             @Override
@@ -168,8 +204,17 @@ public class VentanaPrincipalUI extends JFrame {
         });
 
         JScrollPane scrollTabla = new JScrollPane(tablaCombinaciones);
-        scrollTabla.setBorder(BorderFactory.createTitledBorder("Combinaciones evaluadas"));
-        scrollTabla.setPreferredSize(new Dimension(370, 500));
+        scrollTabla.setPreferredSize(new Dimension(420, 500));
+
+        // Resumen debajo de la tabla: cuántas válidas/rechazadas y por qué se rechazaron
+        lblResumenEstados = new JLabel(" ");
+        lblResumenEstados.setBorder(new EmptyBorder(6, 4, 2, 4));
+        lblResumenEstados.setVerticalAlignment(SwingConstants.TOP);
+
+        JPanel panelIzquierdo = new JPanel(new BorderLayout());
+        panelIzquierdo.setBorder(BorderFactory.createTitledBorder("Combinaciones evaluadas"));
+        panelIzquierdo.add(scrollTabla, BorderLayout.CENTER);
+        panelIzquierdo.add(lblResumenEstados, BorderLayout.SOUTH);
 
         JPanel panelDerecho = new JPanel(new BorderLayout(6, 6));
         panelDerecho.setBorder(BorderFactory.createTitledBorder("Horario semanal de la combinación elegida"));
@@ -191,8 +236,8 @@ public class VentanaPrincipalUI extends JFrame {
         panelDerecho.add(scrollHorario, BorderLayout.CENTER);
         panelDerecho.add(barraDetalle, BorderLayout.SOUTH);
 
-        JSplitPane split = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, scrollTabla, panelDerecho);
-        split.setDividerLocation(380);
+        JSplitPane split = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, panelIzquierdo, panelDerecho);
+        split.setDividerLocation(440);
         return split;
     }
 
@@ -204,34 +249,25 @@ public class VentanaPrincipalUI extends JFrame {
         return panelBottom;
     }
 
-    private void intentarCargaInicialAutomatica() {
-        List<String> candidatosPoliticas = List.of(
-                "data/resultado_politicas.json",
-                "../data/resultado_politicas.json",
-                "D:/ProyectoCEmestre/data/resultado_politicas.json"
-        );
-        List<String> candidatosCatalogo = List.of(
-                "data/output_schedule.json",
-                "../data/output_schedule.json",
-                "D:/ProyectoCEmestre/data/output_schedule.json"
-        );
-
-        Path pol = buscarPrimerArchivoExistente(candidatosPoliticas);
-        Path cat = buscarPrimerArchivoExistente(candidatosCatalogo);
+    /**
+     * Carga los archivos al abrir la ventana. Si vienen rutas por argumento se usan esas;
+     * si no, se buscan en la carpeta data/ del proyecto.
+     */
+    private void intentarCargaInicialAutomatica(Path politicasIndicadas, Path catalogoIndicado) {
+        Path pol = politicasIndicadas != null
+                ? politicasIndicadas
+                : LocalizadorArchivos.buscarPoliticas().orElse(null);
+        Path cat = catalogoIndicado != null
+                ? catalogoIndicado
+                : LocalizadorArchivos.buscarCatalogo().orElse(null);
 
         if (pol != null && cat != null) {
             cargarDatos(pol, cat);
+        } else {
+            lblArchivosCargados.setText("No se encontró data/" + LocalizadorArchivos.ARCHIVO_POLITICAS
+                    + " o data/" + LocalizadorArchivos.ARCHIVO_CATALOGO
+                    + ". Usa los botones de carga para elegirlos.");
         }
-    }
-
-    private Path buscarPrimerArchivoExistente(List<String> rutas) {
-        for (String r : rutas) {
-            File f = new File(r);
-            if (f.exists() && f.isFile()) {
-                return f.toPath();
-            }
-        }
-        return null;
     }
 
     private void seleccionarArchivoPoliticas() {
@@ -240,11 +276,12 @@ public class VentanaPrincipalUI extends JFrame {
         if (chooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
             Path elegida = chooser.getSelectedFile().toPath();
             if (rutaCatalogoActual == null) {
-                Path catAuto = buscarPrimerArchivoExistente(List.of(
-                        elegida.getParent() != null ? elegida.getParent().resolve("output_schedule.json").toString() : "",
-                        "data/output_schedule.json",
-                        "../data/output_schedule.json"
-                ));
+                // Primero junto al archivo elegido; si no, en la carpeta data/ del proyecto
+                Path junto = elegida.getParent() == null ? null
+                        : elegida.getParent().resolve(LocalizadorArchivos.ARCHIVO_CATALOGO);
+                Path catAuto = (junto != null && Files.isRegularFile(junto))
+                        ? junto
+                        : LocalizadorArchivos.buscarCatalogo().orElse(null);
                 if (catAuto != null) {
                     cargarDatos(elegida, catAuto);
                     return;
@@ -291,6 +328,14 @@ public class VentanaPrincipalUI extends JFrame {
             this.rutaPoliticasActual = rutaPoliticas;
             this.rutaCatalogoActual = rutaCatalogo;
             this.combinacionesOriginales = new ArrayList<>(cargadas);
+
+            // Cada curso recibe un color fijo para todas las combinaciones
+            Set<String> codigos = new LinkedHashSet<>();
+            for (CombinacionEval c : combinacionesOriginales) {
+                c.getCursos().forEach(curso -> codigos.add(curso.getCodigo()));
+            }
+            panelHorario.definirCursosConocidos(codigos);
+            actualizarResumenEstados();
 
             lblArchivosCargados.setText(
                     "Políticas: " + rutaPoliticas.getFileName() +
@@ -346,20 +391,94 @@ public class VentanaPrincipalUI extends JFrame {
         return r.trim();
     }
 
+    /** "50 válidas · 12 rechazadas" + las razones de rechazo más comunes (sobre todos los datos). */
+    private void actualizarResumenEstados() {
+        long validas = combinacionesOriginales.stream().filter(CombinacionEval::isCumplePoliticas).count();
+        long rechazadas = combinacionesOriginales.size() - validas;
+
+        StringBuilder html = new StringBuilder("<html><b><font color='#1e7a3c'>")
+                .append(validas).append(" válidas</font></b> &nbsp;·&nbsp; <b><font color='#a12a2a'>")
+                .append(rechazadas).append(" rechazadas</font></b>");
+
+        Map<String, List<CombinacionEval>> porRazon =
+                ordenamientoService.agruparRechazadasPorRazon(combinacionesOriginales);
+        int mostradas = 0;
+        for (Map.Entry<String, List<CombinacionEval>> entrada : porRazon.entrySet()) {
+            if (mostradas++ == 3) {
+                html.append("<br/>…");
+                break;
+            }
+            html.append("<br/>• ").append(entrada.getKey())
+                    .append(" (").append(entrada.getValue().size()).append(")");
+        }
+        lblResumenEstados.setText(html.append("</html>").toString());
+    }
+
+    /** Texto del encabezado de la columna del criterio. */
+    private String encabezadoCriterio(CriterioOrdenamiento criterio) {
+        if (criterio instanceof OrdenMenosDias) return "Días";
+        if (criterio instanceof OrdenMenosHuecos) return "Huecos";
+        if (criterio instanceof OrdenHoraPromedioInicio) return "Inicio prom.";
+        return "Créditos";
+    }
+
+    /** Valor de la combinación según el criterio, para que se entienda por qué quedó en ese orden. */
+    private String valorCriterio(CriterioOrdenamiento criterio, CombinacionEval c) {
+        if (criterio instanceof OrdenMenosDias dias) {
+            return String.valueOf(dias.contarDiasUnicos(c));
+        }
+        if (criterio instanceof OrdenMenosHuecos huecos) {
+            return formatearDuracion(huecos.calcularTotalHuecosMin(c));
+        }
+        if (criterio instanceof OrdenHoraPromedioInicio promedio) {
+            double minutos = promedio.calcularPromedioInicio(c);
+            return minutos == Double.MAX_VALUE ? "—" : PanelHorarioSemanal.formatearHora((int) Math.round(minutos));
+        }
+        return String.valueOf(c.obtenerTotalCreditos());
+    }
+
+    /** 100 -> "1 h 40 min", 0 -> "0 min". */
+    private static String formatearDuracion(int minutos) {
+        if (minutos < 60) {
+            return minutos + " min";
+        }
+        int resto = minutos % 60;
+        return (minutos / 60) + " h" + (resto == 0 ? "" : " " + resto + " min");
+    }
+
     private void refrescarTablaCombinaciones() {
+        // Recordar qué combinación estaba seleccionada para no perderla al reordenar/filtrar
+        Integer idAnterior = null;
+        int filaAnterior = tablaCombinaciones.getSelectedRow();
+        if (filaAnterior >= 0 && filaAnterior < modeloTablaCombinaciones.getRowCount()) {
+            idAnterior = (Integer) modeloTablaCombinaciones.getValueAt(filaAnterior, 0);
+        }
+
+        CriterioOrdenamiento criterio = ordenamientoService.getCriterioActual();
+        tablaCombinaciones.getColumnModel().getColumn(COLUMNA_CRITERIO)
+                .setHeaderValue(encabezadoCriterio(criterio));
+        tablaCombinaciones.getTableHeader().repaint();
+
         modeloTablaCombinaciones.setRowCount(0);
-        for (CombinacionEval c : combinacionesMostradas) {
+        int filaASeleccionar = 0;
+        for (int i = 0; i < combinacionesMostradas.size(); i++) {
+            CombinacionEval c = combinacionesMostradas.get(i);
             String estadoStr = c.isCumplePoliticas() ? "VÁLIDA" : "RECHAZADA";
             modeloTablaCombinaciones.addRow(new Object[]{
                     c.getIdCombinacion(),
                     estadoStr,
                     c.obtenerTotalCreditos(),
+                    valorCriterio(criterio, c),
                     formatearRazon(c)
             });
+            if (idAnterior != null && c.getIdCombinacion() == idAnterior) {
+                filaASeleccionar = i;
+            }
         }
 
         if (!combinacionesMostradas.isEmpty()) {
-            tablaCombinaciones.setRowSelectionInterval(0, 0);
+            tablaCombinaciones.setRowSelectionInterval(filaASeleccionar, filaASeleccionar);
+            tablaCombinaciones.scrollRectToVisible(tablaCombinaciones.getCellRect(filaASeleccionar, 0, true));
             actualizarVistaSeleccionada();
         } else {
             bannerEstado.mostrar(null);
