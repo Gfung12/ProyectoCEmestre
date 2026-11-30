@@ -3,9 +3,7 @@ package com.cemestre.ui;
 import com.cemestre.io.CatalogoHorarioLoader;
 import com.cemestre.io.CatalogoHorarioLoader.InfoGrupoCatalogo;
 import com.cemestre.io.ResultadoPoliticasLoader;
-import com.cemestre.model.BloqueHorario;
 import com.cemestre.model.CombinacionEval;
-import com.cemestre.model.CursoEval;
 import com.cemestre.service.FiltroService;
 import com.cemestre.service.OrdenamientoService;
 import com.cemestre.service.filter.FiltroCodigoCurso;
@@ -21,16 +19,10 @@ import java.awt.*;
 import java.io.File;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
 public class VentanaPrincipalUI extends JFrame {
-
-    private static final List<String> DIAS_SEMANA = List.of(
-            "LUNES", "MARTES", "MIERCOLES", "JUEVES", "VIERNES", "SABADO"
-    );
 
     private final CatalogoHorarioLoader catalogoLoader = new CatalogoHorarioLoader();
     private final ResultadoPoliticasLoader politicasLoader = new ResultadoPoliticasLoader();
@@ -46,13 +38,15 @@ public class VentanaPrincipalUI extends JFrame {
     private JComboBox<TipoCriterio> comboCriterio;
     private JComboBox<String> comboEstado;
     private JTextField txtFiltroCodigo;
-    private JLabel lblResumenComb;
-    private JLabel lblRazonEstado;
     private JLabel lblArchivosCargados;
 
     private DefaultTableModel modeloTablaCombinaciones;
     private JTable tablaCombinaciones;
-    private JPanel panelHorarioSemanal;
+
+    // Vista de la combinación elegida (pasos 1, 2 y 3)
+    private BannerEstadoCombinacion bannerEstado;
+    private PanelHorarioSemanal panelHorario;
+    private BarraDetalleCurso barraDetalle;
 
     public VentanaPrincipalUI() {
         super("CEmestre - Constructor de Horarios (Etapa 4)");
@@ -180,18 +174,22 @@ public class VentanaPrincipalUI extends JFrame {
         JPanel panelDerecho = new JPanel(new BorderLayout(6, 6));
         panelDerecho.setBorder(BorderFactory.createTitledBorder("Horario semanal de la combinación elegida"));
 
-        JPanel cabeceraHorario = new JPanel(new BorderLayout(6, 4));
-        lblResumenComb = new JLabel("Selecciona una combinación para ver su horario.");
-        lblResumenComb.setFont(lblResumenComb.getFont().deriveFont(Font.BOLD, 13f));
-        lblRazonEstado = new JLabel(" ");
-        cabeceraHorario.add(lblResumenComb, BorderLayout.NORTH);
-        cabeceraHorario.add(lblRazonEstado, BorderLayout.SOUTH);
+        // Arriba: ¿válida o rechazada? (paso 3)
+        bannerEstado = new BannerEstadoCombinacion();
 
-        panelHorarioSemanal = new JPanel();
-        JScrollPane scrollHorario = new JScrollPane(panelHorarioSemanal);
+        // Centro: calendario semanal (paso 1), con scroll vertical
+        panelHorario = new PanelHorarioSemanal();
+        JScrollPane scrollHorario = new JScrollPane(panelHorario);
+        scrollHorario.getVerticalScrollBar().setUnitIncrement(16);
+        scrollHorario.setBorder(BorderFactory.createLineBorder(new Color(220, 224, 228)));
 
-        panelDerecho.add(cabeceraHorario, BorderLayout.NORTH);
+        // Abajo: detalle del curso clickeado (paso 2). La barra observa al panel.
+        barraDetalle = new BarraDetalleCurso();
+        panelHorario.agregarOyenteSeleccion(barraDetalle);
+
+        panelDerecho.add(bannerEstado, BorderLayout.NORTH);
         panelDerecho.add(scrollHorario, BorderLayout.CENTER);
+        panelDerecho.add(barraDetalle, BorderLayout.SOUTH);
 
         JSplitPane split = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, scrollTabla, panelDerecho);
         split.setDividerLocation(380);
@@ -364,9 +362,8 @@ public class VentanaPrincipalUI extends JFrame {
             tablaCombinaciones.setRowSelectionInterval(0, 0);
             actualizarVistaSeleccionada();
         } else {
-            lblResumenComb.setText("No hay combinaciones que coincidan con el filtro.");
-            lblRazonEstado.setText(" ");
-            renderizarHorarioVacio();
+            bannerEstado.mostrar(null);
+            panelHorario.limpiar();
         }
     }
 
@@ -376,136 +373,8 @@ public class VentanaPrincipalUI extends JFrame {
             return;
         }
         CombinacionEval seleccionada = combinacionesMostradas.get(fila);
-        String estadoTexto = seleccionada.isCumplePoliticas() ? "VÁLIDA" : "RECHAZADA";
 
-        lblResumenComb.setText(
-                "Combinación #" + seleccionada.getIdCombinacion() +
-                        "  [" + estadoTexto + "]  —  Total créditos: " + seleccionada.obtenerTotalCreditos()
-        );
-        lblRazonEstado.setText("Razón: " + formatearRazon(seleccionada));
-
-        renderizarHorarioCombinacion(seleccionada);
+        bannerEstado.mostrar(seleccionada);
+        panelHorario.mostrarCombinacion(seleccionada);
     }
-
-    private void renderizarHorarioVacio() {
-        panelHorarioSemanal.removeAll();
-        panelHorarioSemanal.setLayout(new BorderLayout());
-        JLabel vacio = new JLabel("Sin horario para mostrar.", SwingConstants.CENTER);
-        panelHorarioSemanal.add(vacio, BorderLayout.CENTER);
-        panelHorarioSemanal.revalidate();
-        panelHorarioSemanal.repaint();
-    }
-
-    private void renderizarHorarioCombinacion(CombinacionEval combinacion) {
-        panelHorarioSemanal.removeAll();
-
-        List<AsignacionBloque> asignaciones = new ArrayList<>();
-        Map<String, Integer> inicioPorRango = new LinkedHashMap<>();
-
-        for (CursoEval curso : combinacion.getCursos()) {
-            for (BloqueHorario bloque : curso.getBloques()) {
-                String diaNormalizado = normalizarDia(bloque.getDia());
-                if (DIAS_SEMANA.contains(diaNormalizado)) {
-                    String rango = bloque.getRangoFormateado();
-                    inicioPorRango.putIfAbsent(rango, bloque.getHoraInicioMin());
-                    asignaciones.add(new AsignacionBloque(curso, bloque, diaNormalizado, rango));
-                }
-            }
-        }
-
-        if (asignaciones.isEmpty()) {
-            renderizarHorarioVacio();
-            return;
-        }
-
-        List<String> filasHoras = new ArrayList<>(inicioPorRango.keySet());
-        filasHoras.sort(Comparator.comparingInt(inicioPorRango::get));
-
-        panelHorarioSemanal.setLayout(new GridLayout(filasHoras.size() + 1, DIAS_SEMANA.size() + 1, 4, 4));
-        panelHorarioSemanal.setBorder(new EmptyBorder(6, 6, 6, 6));
-
-        panelHorarioSemanal.add(crearCeldaEncabezado("Hora"));
-        for (String dia : DIAS_SEMANA) {
-            panelHorarioSemanal.add(crearCeldaEncabezado(dia));
-        }
-
-        for (String rango : filasHoras) {
-            panelHorarioSemanal.add(crearCeldaEncabezado(rango));
-
-            for (String dia : DIAS_SEMANA) {
-                List<AsignacionBloque> enCelda = new ArrayList<>();
-                for (AsignacionBloque ab : asignaciones) {
-                    if (ab.dia.equals(dia) && ab.rango.equals(rango)) {
-                        enCelda.add(ab);
-                    }
-                }
-
-                if (enCelda.isEmpty()) {
-                    JPanel celdaVacia = new JPanel();
-                    celdaVacia.setBackground(new Color(248, 249, 250));
-                    celdaVacia.setBorder(BorderFactory.createLineBorder(new Color(220, 224, 228)));
-                    panelHorarioSemanal.add(celdaVacia);
-                } else {
-                    StringBuilder html = new StringBuilder("<html><div style='padding:3px;'>");
-                    for (AsignacionBloque ab : enCelda) {
-                        html.append("<b>").append(escaparHtml(ab.curso.getCodigo())).append("</b> ")
-                                .append("(G").append(ab.curso.getGrupo()).append(")<br/>")
-                                .append(escaparHtml(ab.curso.getNombre()));
-                    }
-                    html.append("</div></html>");
-
-                    JPanel celdaCurso = new JPanel(new BorderLayout());
-                    celdaCurso.setBackground(new Color(217, 234, 252));
-                    celdaCurso.setBorder(BorderFactory.createLineBorder(new Color(90, 145, 210)));
-
-                    JLabel lblCurso = new JLabel(html.toString());
-                    lblCurso.setForeground(new Color(18, 42, 74));
-                    lblCurso.setFont(lblCurso.getFont().deriveFont(11.5f));
-                    celdaCurso.add(lblCurso, BorderLayout.CENTER);
-                    panelHorarioSemanal.add(celdaCurso);
-                }
-            }
-        }
-
-        panelHorarioSemanal.revalidate();
-        panelHorarioSemanal.repaint();
-    }
-
-    private JLabel crearCeldaEncabezado(String texto) {
-        JLabel lbl = new JLabel(texto, SwingConstants.CENTER);
-        lbl.setOpaque(true);
-        lbl.setBackground(new Color(52, 73, 94));
-        lbl.setForeground(Color.WHITE);
-        lbl.setFont(lbl.getFont().deriveFont(Font.BOLD, 12f));
-        lbl.setBorder(BorderFactory.createEmptyBorder(6, 4, 6, 4));
-        return lbl;
-    }
-
-    private String normalizarDia(String dia) {
-        if (dia == null) {
-            return "";
-        }
-        return dia.trim().toUpperCase()
-                .replace('Á', 'A')
-                .replace('É', 'E')
-                .replace('Í', 'I')
-                .replace('Ó', 'O')
-                .replace('Ú', 'U');
-    }
-
-    private String escaparHtml(String texto) {
-        if (texto == null) {
-            return "";
-        }
-        return texto.replace("&", "&amp;")
-                .replace("<", "&lt;")
-                .replace(">", "&gt;");
-    }
-
-    private record AsignacionBloque(
-            CursoEval curso,
-            BloqueHorario bloque,
-            String dia,
-            String rango
-    ) { }
 }
